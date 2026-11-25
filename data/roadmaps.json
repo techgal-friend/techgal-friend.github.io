@@ -1,0 +1,39 @@
+{
+  "siteName": "techgal.friend",
+  "tagline": "Free, interactive roadmaps for cloud, DevOps and AI careers. Pick a line, ride it station by station, and track your progress as you go.",
+  "instagram": "https://www.instagram.com/techgal.friend/",
+  "roadmaps": [
+    {
+      "id": "devops-2027",
+      "title": "DevOps Engineer 2027",
+      "blurb": "From your first Linux shell to secure, observable, AI-ready platforms. Twelve monthly stations with projects and free resources.",
+      "length": "12 months",
+      "color": 0,
+      "status": "live"
+    },
+    {
+      "id": "cloud-engineer-2027",
+      "title": "Cloud Engineer 2027",
+      "blurb": "Networking, identity, compute and architecture on AWS, Azure or GCP, built toward an associate-level certification.",
+      "length": "6 months",
+      "color": 1,
+      "status": "soon"
+    },
+    {
+      "id": "kubernetes-90-days",
+      "title": "Kubernetes in 90 days",
+      "blurb": "A focused sprint from first pod to production-ready clusters and the CKA exam.",
+      "length": "3 months",
+      "color": 2,
+      "status": "soon"
+    },
+    {
+      "id": "ai-platform-engineer-2027",
+      "title": "AI Platform Engineer 2027",
+      "blurb": "Serve models, run GPUs, wire up agents safely and keep inference costs under control.",
+      "length": "6 months",
+      "color": 3,
+      "status": "soon"
+    }
+  ]
+}

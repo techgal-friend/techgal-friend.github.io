@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>techgal.friend</title>
+<meta name="description" content="Free, interactive learning roadmaps for cloud, DevOps and AI careers.">
+<meta property="og:title" content="techgal.friend: free tech career roadmaps">
+<meta property="og:description" content="Interactive, step-by-step roadmaps with projects, free resources and progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}.hero .fig{min-height:300px;margin:0}@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:220px}}</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="./"><i></i><span class="sn">techgal.friend</span></a><nav><a href="#roadmaps">Roadmaps</a><a id="ig" href="#" hidden>Instagram</a></nav></header>
+<section class="band">
+ <div class="wrap hero">
+  <div><h1 class="sn">techgal.friend</h1><p class="lede" id="tag"></p><p style="margin-top:22px"><a class="btn solid" href="#roadmaps">Choose your line</a></p></div>
+  <div class="fig" aria-hidden="true"><svg id="net"></svg></div>
+ </div>
+</section>
+<section class="band alt" id="roadmaps">
+ <div class="wrap"><h2>Roadmaps</h2><p class="lede">Every roadmap is free. Your progress is saved in your own browser, no sign-up needed.</p><div class="cards" id="cards"></div></div>
+</section>
+<section class="band" style="padding-top:24px"><footer class="wrap"><span>&copy; <span id="yr"></span> <span class="sn">techgal.friend</span>. Free to use and share.</span></footer></section>
+<script src="assets/common.js"></script>
+<script>
+{
+const net=document.getElementById('net');let cfg=null;
+function drawNet(){
+ if(!cfg)return;const W=net.clientWidth,H=net.clientHeight,n=cfg.roadmaps.length,cx=W/2,cy=H/2;let h='';
+ cfg.roadmaps.forEach((r,i)=>{const y=H*(i+1)/(n+1),d=Math.abs(cy-y),c=`var(--q${r.color%6})`,o=(i-(n-1)/2)*10;
+  h+=`<path d="M0 ${y}H${cx-d-60}L${cx-60} ${cy+o}H${cx+60}L${cx+d+60} ${y}H${W}" fill="none" stroke="${c}" stroke-width="9" stroke-linejoin="round"/>`;
+  [0.12,0.88].forEach(t=>h+=`<circle cx="${W*t}" cy="${y}" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`)});
+ h+=`<rect x="${cx-46}" y="${cy-n*5-16}" width="92" height="${n*10+32}" rx="${(n*10+32)/2}" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
+ net.innerHTML=h;
+}
+const roNet=new ResizeObserver(drawNet);roNet.observe(net);
+document.getElementById('yr').textContent=new Date().getFullYear();
+loadJSON('data/roadmaps.json').then(c=>{
+ cfg=c;document.querySelectorAll('.sn').forEach(e=>e.textContent=c.siteName);document.title=c.siteName;
+ document.getElementById('tag').textContent=c.tagline;
+ if(c.instagram){const a=document.getElementById('ig');a.href=c.instagram;a.hidden=false}
+ document.getElementById('cards').innerHTML=c.roadmaps.map(r=>{
+  const live=r.status==='live',p=live?progressOf(r.id):null,col=`var(--q${r.color%6})`;
+  const inner=`<span class="chip" style="align-self:flex-start">${esc(r.length)}${live?'':' · coming soon'}</span><h3 style="font-size:22px;margin:0">${esc(r.title)}</h3><p>${esc(r.blurb)}</p>
+  <div class="foot">${live?`<span>${p===null?'Start':'Continue'}</span><span class="mini"><i style="width:${(p||0)*100}%"></i></span>`:'<span>In the works</span>'}</div>`;
+  return live?`<a class="card" style="--c:${col}" href="roadmap.html?r=${encodeURIComponent(r.id)}">${inner}</a>`:`<div class="card soon" style="--c:${col}">${inner}</div>`}).join('');
+ drawNet();
+}).catch(()=>{document.getElementById('cards').innerHTML='<p class="err">Could not load roadmaps. If you opened this file directly, run it from a web host or a local server (see README).</p>'});
+}
+</script>
+</body>
+</html>

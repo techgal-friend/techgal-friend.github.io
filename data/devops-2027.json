@@ -1,0 +1,541 @@
+{
+  "id": "devops-2027",
+  "title": "The 2027 DevOps roadmap",
+  "intro": "Twelve stations, one a month: from your first Linux shell to shipping secure, observable, AI-ready platforms. Tap a station, tick off topics, build the project, move on.",
+  "phases": [
+    "Foundations",
+    "Cloud and automation",
+    "Orchestration and reliability",
+    "Secure, optimise, ship"
+  ],
+  "stations": [
+    {
+      "id": "jan",
+      "label": "January",
+      "short": "Linux",
+      "title": "Linux and networking foundations",
+      "phase": 0,
+      "duration": "4 weeks",
+      "why": "Every server, container and cloud VM you will touch runs Linux, and every outage eventually becomes a networking question. This month makes the terminal feel like home.",
+      "topics": [
+        "Filesystem layout, permissions, users and groups",
+        "Processes, signals, systemd services and journalctl",
+        "Package managers (apt, dnf) and logs in /var/log",
+        "Bash scripting: variables, loops, exit codes, cron",
+        "TCP/IP, ports, subnets and CIDR notation",
+        "DNS records, HTTP methods and status codes",
+        "TLS certificates and how HTTPS works",
+        "SSH keys, config files and hardening"
+      ],
+      "project": "Rent a small VPS. Lock down SSH (keys only, no root login), enable a firewall, serve a static site with Nginx and a free Let's Encrypt certificate, and write a Bash script that alerts you when disk usage passes 80%.",
+      "resources": [
+        {
+          "name": "Linux Journey",
+          "url": "https://linuxjourney.com",
+          "note": "Free, beginner-friendly lessons"
+        },
+        {
+          "name": "OverTheWire: Bandit",
+          "url": "https://overthewire.org/wargames/bandit/",
+          "note": "Learn the shell by playing a game"
+        },
+        {
+          "name": "The Linux Command Line",
+          "url": "https://linuxcommand.org/tlcl.php",
+          "note": "Free book by William Shotts"
+        },
+        {
+          "name": "High Performance Browser Networking",
+          "url": "https://hpbn.co",
+          "note": "Free book on TCP, TLS and HTTP"
+        }
+      ]
+    },
+    {
+      "id": "feb",
+      "label": "February",
+      "short": "Code & Git",
+      "title": "Programming and Git",
+      "phase": 0,
+      "duration": "4 weeks",
+      "why": "Automation is code. You do not need to be a software engineer, but you must read, write and review code comfortably, and Git is how every team collaborates.",
+      "topics": [
+        "Python or Go basics: types, functions, error handling",
+        "Calling REST APIs and parsing JSON",
+        "Reading and writing YAML confidently",
+        "Git: commits, branches, merge vs rebase",
+        "Pull requests, code review and conventional commits",
+        "Resolving merge conflicts without panic",
+        "Writing unit tests for your scripts",
+        "Using an AI assistant to explain, not replace, your code"
+      ],
+      "project": "Build a small CLI tool that checks a list of URLs and reports status code and response time. Develop it on feature branches with pull requests, tests and a proper README.",
+      "resources": [
+        {
+          "name": "Pro Git",
+          "url": "https://git-scm.com/book",
+          "note": "The free, official Git book"
+        },
+        {
+          "name": "Learn Git Branching",
+          "url": "https://learngitbranching.js.org",
+          "note": "Visual, interactive Git practice"
+        },
+        {
+          "name": "Automate the Boring Stuff with Python",
+          "url": "https://automatetheboringstuff.com",
+          "note": "Free, practical Python"
+        },
+        {
+          "name": "Go by Example",
+          "url": "https://gobyexample.com",
+          "note": "If you pick Go instead"
+        }
+      ]
+    },
+    {
+      "id": "mar",
+      "label": "March",
+      "short": "Containers",
+      "title": "Containers with Docker",
+      "phase": 0,
+      "duration": "4 weeks",
+      "why": "Containers are the unit of delivery for almost everything that follows. Understanding images and layers now saves you weeks of Kubernetes confusion later.",
+      "topics": [
+        "Images vs containers, layers and caching",
+        "Writing clean Dockerfiles with multi-stage builds",
+        "Volumes, networks and environment variables",
+        "Docker Compose for multi-service apps",
+        "Registries: tagging, pushing, pulling",
+        "Small, secure base images and non-root users",
+        "Scanning images for vulnerabilities",
+        "How containers work: namespaces and cgroups"
+      ],
+      "project": "Containerise a three-tier app (frontend, API, database) with Docker Compose. Get the final image under 150 MB with a multi-stage build and run it as a non-root user.",
+      "resources": [
+        {
+          "name": "Docker: Get started",
+          "url": "https://docs.docker.com/get-started/",
+          "note": "Official guide"
+        },
+        {
+          "name": "Dockerfile best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "note": "Official build guidance"
+        },
+        {
+          "name": "Trivy",
+          "url": "https://trivy.dev",
+          "note": "Open-source image scanner"
+        }
+      ]
+    },
+    {
+      "id": "apr",
+      "label": "April",
+      "short": "Cloud",
+      "title": "Cloud fundamentals",
+      "phase": 1,
+      "duration": "4 to 5 weeks",
+      "why": "Most DevOps roles are cloud roles. Pick one provider (AWS has the most job listings, Azure dominates many enterprises) and go deep before going wide.",
+      "topics": [
+        "Identity and access: users, roles, least privilege",
+        "Networking: VPCs, subnets, route tables, gateways",
+        "Compute: virtual machines, autoscaling groups",
+        "Storage: object, block and file",
+        "Managed databases and backups",
+        "Load balancers and DNS",
+        "Serverless functions and event triggers",
+        "Billing alerts and budgets from day one"
+      ],
+      "project": "Deploy your March app to the cloud: public load balancer, app servers in private subnets, managed database, and a budget alert. Draw the architecture diagram.",
+      "resources": [
+        {
+          "name": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws",
+          "note": "Free AWS training"
+        },
+        {
+          "name": "AWS Well-Architected",
+          "url": "https://aws.amazon.com/architecture/well-architected/",
+          "note": "How good cloud design is judged"
+        },
+        {
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/training/",
+          "note": "Free Azure training"
+        },
+        {
+          "name": "Google Cloud Skills Boost",
+          "url": "https://www.cloudskillsboost.google",
+          "note": "Free GCP labs"
+        }
+      ],
+      "cert": "AWS Solutions Architect Associate, AZ-104, or Google Associate Cloud Engineer"
+    },
+    {
+      "id": "may",
+      "label": "May",
+      "short": "IaC",
+      "title": "Infrastructure as code",
+      "phase": 1,
+      "duration": "4 weeks",
+      "why": "Clicking in a console does not scale and cannot be reviewed. Infrastructure as code turns your environment into something you can version, test and rebuild in minutes.",
+      "topics": [
+        "Terraform or OpenTofu: providers, resources, variables",
+        "State: remote backends and locking",
+        "Reusable modules and environments",
+        "Plan, review, apply as a team workflow",
+        "Importing existing resources",
+        "Configuration management with Ansible",
+        "Secrets: never commit them",
+        "Drift detection and destroying cleanly"
+      ],
+      "project": "Rebuild your entire April environment in Terraform with remote state and modules. Prove it works by destroying everything and recreating it from scratch.",
+      "resources": [
+        {
+          "name": "Terraform tutorials",
+          "url": "https://developer.hashicorp.com/terraform/tutorials",
+          "note": "Official hands-on tutorials"
+        },
+        {
+          "name": "OpenTofu docs",
+          "url": "https://opentofu.org/docs/",
+          "note": "Open-source Terraform fork"
+        },
+        {
+          "name": "Ansible docs",
+          "url": "https://docs.ansible.com",
+          "note": "Configuration management"
+        }
+      ],
+      "cert": "HashiCorp Terraform Associate"
+    },
+    {
+      "id": "jun",
+      "label": "June",
+      "short": "CI/CD",
+      "title": "CI/CD pipelines",
+      "phase": 1,
+      "duration": "4 weeks",
+      "why": "This is the heart of DevOps: every change flows from commit to production automatically, safely and repeatably.",
+      "topics": [
+        "GitHub Actions or GitLab CI fundamentals",
+        "Build, lint, test and package stages",
+        "Caching and build artifacts",
+        "Environments with approvals",
+        "Keyless cloud auth with OIDC (no stored keys)",
+        "Blue/green and canary releases",
+        "Rollbacks and feature flags",
+        "DORA metrics: deploy frequency, lead time, failure rate, recovery time"
+      ],
+      "project": "Create a pipeline that tests your app, builds and scans the image, pushes it to a registry and deploys to staging automatically, with a manual approval gate for production.",
+      "resources": [
+        {
+          "name": "GitHub Actions docs",
+          "url": "https://docs.github.com/actions",
+          "note": "Official docs"
+        },
+        {
+          "name": "GitLab CI/CD docs",
+          "url": "https://docs.gitlab.com/ci/",
+          "note": "Official docs"
+        },
+        {
+          "name": "DORA research",
+          "url": "https://dora.dev",
+          "note": "The metrics behind high-performing teams"
+        }
+      ]
+    },
+    {
+      "id": "jul",
+      "label": "July",
+      "short": "Kubernetes",
+      "title": "Kubernetes core",
+      "phase": 2,
+      "duration": "5 weeks",
+      "why": "Kubernetes is the operating system of the cloud-native world. It is big, so this month is about the core objects and how they fit together.",
+      "topics": [
+        "Architecture: control plane, nodes, kubelet",
+        "Pods, Deployments, ReplicaSets",
+        "Services, Ingress and the Gateway API",
+        "ConfigMaps and Secrets",
+        "Requests, limits and autoscaling (HPA)",
+        "Probes: liveness, readiness, startup",
+        "Packaging with Helm and Kustomize",
+        "RBAC, namespaces and network policies"
+      ],
+      "project": "Run your app on a local cluster (kind or k3d), then on a managed cluster (EKS, AKS or GKE). Package it as a Helm chart with health probes and autoscaling.",
+      "resources": [
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Official docs and tutorials"
+        },
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser-based Kubernetes labs"
+        },
+        {
+          "name": "Kubernetes the Hard Way",
+          "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+          "note": "For deep understanding"
+        }
+      ],
+      "cert": "CKA or CKAD"
+    },
+    {
+      "id": "aug",
+      "label": "August",
+      "short": "GitOps",
+      "title": "GitOps and platform engineering",
+      "phase": 2,
+      "duration": "4 weeks",
+      "why": "In 2027, many DevOps teams are platform teams. Git becomes the source of truth for what runs, and developers get self-service golden paths instead of tickets.",
+      "topics": [
+        "GitOps principles: declarative, versioned, reconciled",
+        "Argo CD or Flux in practice",
+        "Promoting changes across environments",
+        "Internal developer platforms and portals",
+        "Golden-path templates for new services",
+        "Backstage software catalog basics",
+        "Provisioning cloud resources from Kubernetes (Crossplane)",
+        "Measuring developer experience"
+      ],
+      "project": "Set up Argo CD to deploy your app from a Git repo to dev and prod. Add a Backstage template that scaffolds a new service with a pipeline and Helm chart in one click.",
+      "resources": [
+        {
+          "name": "Argo CD docs",
+          "url": "https://argo-cd.readthedocs.io",
+          "note": "Official docs"
+        },
+        {
+          "name": "Flux",
+          "url": "https://fluxcd.io",
+          "note": "Alternative GitOps engine"
+        },
+        {
+          "name": "Backstage",
+          "url": "https://backstage.io",
+          "note": "Open-source developer portal"
+        },
+        {
+          "name": "CNCF platforms white paper",
+          "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+          "note": "What a platform is and is not"
+        }
+      ]
+    },
+    {
+      "id": "sep",
+      "label": "September",
+      "short": "Observability",
+      "title": "Observability and SRE",
+      "phase": 2,
+      "duration": "4 weeks",
+      "why": "You cannot fix what you cannot see. Observability tells you what is wrong; SRE practices decide how reliable is reliable enough.",
+      "topics": [
+        "Metrics, logs and traces: when to use each",
+        "OpenTelemetry instrumentation and collectors",
+        "Prometheus and PromQL",
+        "Grafana dashboards that answer questions",
+        "Centralised logs (Loki or similar)",
+        "SLIs, SLOs and error budgets",
+        "Alerting on symptoms, not causes",
+        "Incident response and blameless postmortems"
+      ],
+      "project": "Instrument your app with OpenTelemetry, build a Grafana dashboard, define one SLO with an error-budget alert, then break something on purpose and write the postmortem.",
+      "resources": [
+        {
+          "name": "OpenTelemetry docs",
+          "url": "https://opentelemetry.io/docs/",
+          "note": "The standard for telemetry"
+        },
+        {
+          "name": "Prometheus docs",
+          "url": "https://prometheus.io/docs/introduction/overview/",
+          "note": "Metrics and alerting"
+        },
+        {
+          "name": "Google SRE books",
+          "url": "https://sre.google/books/",
+          "note": "Free to read online"
+        },
+        {
+          "name": "Grafana docs",
+          "url": "https://grafana.com/docs/",
+          "note": "Dashboards and alerting"
+        }
+      ]
+    },
+    {
+      "id": "oct",
+      "label": "October",
+      "short": "DevSecOps",
+      "title": "DevSecOps and supply chain security",
+      "phase": 3,
+      "duration": "4 weeks",
+      "why": "Security is now part of everyone's pipeline. Regulations and customers increasingly ask where your software came from and whether it was tampered with.",
+      "topics": [
+        "OWASP Top 10 for the apps you deploy",
+        "Static analysis and dependency scanning in CI",
+        "Secret scanning and pre-commit hooks",
+        "Secrets management (Vault or cloud-native)",
+        "SBOMs: generating and storing them",
+        "Signing images with Sigstore cosign",
+        "SLSA levels and build provenance",
+        "Policy as code with Kyverno or OPA"
+      ],
+      "project": "Harden your pipeline: scan code, dependencies and images; generate an SBOM; sign the image; and block unsigned images from running in your cluster with a policy.",
+      "resources": [
+        {
+          "name": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "note": "Most critical web app risks"
+        },
+        {
+          "name": "SLSA",
+          "url": "https://slsa.dev",
+          "note": "Supply chain security framework"
+        },
+        {
+          "name": "Sigstore",
+          "url": "https://www.sigstore.dev",
+          "note": "Free artifact signing"
+        },
+        {
+          "name": "Kyverno",
+          "url": "https://kyverno.io",
+          "note": "Kubernetes policy engine"
+        }
+      ]
+    },
+    {
+      "id": "nov",
+      "label": "November",
+      "short": "FinOps & AI",
+      "title": "FinOps and AI-native operations",
+      "phase": 3,
+      "duration": "4 weeks",
+      "why": "AI workloads and GPUs make cloud bills grow fast, and AI agents are starting to act inside pipelines. This month covers cost control and running AI safely.",
+      "topics": [
+        "FinOps basics: tagging, showback, unit cost",
+        "Kubernetes cost visibility with OpenCost",
+        "Rightsizing and spot or preemptible capacity",
+        "Serving models on Kubernetes (vLLM, KServe)",
+        "GPU scheduling basics and autoscaling inference",
+        "Model Context Protocol: connecting agents to tools",
+        "Guardrails for agents: least privilege, approvals, audit logs",
+        "AIOps: AI-assisted alert triage and runbooks"
+      ],
+      "project": "Deploy a small open-weight model behind an API on Kubernetes, add cost tracking per namespace, and build an agent-assisted runbook that can read logs but needs human approval to act.",
+      "resources": [
+        {
+          "name": "What is FinOps",
+          "url": "https://www.finops.org/introduction/what-is-finops/",
+          "note": "FinOps Foundation"
+        },
+        {
+          "name": "OpenCost",
+          "url": "https://www.opencost.io",
+          "note": "Open-source Kubernetes cost monitoring"
+        },
+        {
+          "name": "vLLM docs",
+          "url": "https://docs.vllm.ai",
+          "note": "Fast LLM inference"
+        },
+        {
+          "name": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io",
+          "note": "Open standard for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "dec",
+      "label": "December",
+      "short": "Capstone",
+      "title": "Capstone and career launch",
+      "phase": 3,
+      "duration": "4 weeks",
+      "why": "Bring it all together into one end-to-end project, then turn a year of learning into interviews and offers.",
+      "topics": [
+        "Capstone: one repo from commit to production",
+        "Architecture diagram and decision records",
+        "A clean GitHub profile with pinned projects",
+        "Resume bullets with measurable outcomes",
+        "Practise system design for infrastructure",
+        "Mock troubleshooting interviews",
+        "Write and share a year-in-review post",
+        "Pick your 2028 specialisation: SRE, platform, security or MLOps"
+      ],
+      "project": "Capstone: Terraform-provisioned cloud cluster, GitOps deployments, signed images, OpenTelemetry dashboards with SLOs, cost tracking, and a recorded five-minute walkthrough.",
+      "resources": [
+        {
+          "name": "roadmap.sh DevOps projects",
+          "url": "https://roadmap.sh/devops/projects",
+          "note": "More project ideas"
+        },
+        {
+          "name": "DORA research",
+          "url": "https://dora.dev",
+          "note": "Talk about outcomes in interviews"
+        },
+        {
+          "name": "CNCF Landscape",
+          "url": "https://landscape.cncf.io",
+          "note": "Map of the cloud-native ecosystem"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to ride this line",
+      "intro": "About 8 to 10 hours a week is enough. Consistency beats intensity.",
+      "tiles": [
+        {
+          "h": "Build every month",
+          "p": "Each station ends with a project. Push it to GitHub with a clear README and an architecture diagram. Twelve projects make a portfolio."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post what you broke and how you fixed it. Short write-ups compound into credibility and a network faster than certificates alone."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let coding assistants explain errors and draft configs, then read every line before you apply it. Interviewers will test what you understand."
+        },
+        {
+          "h": "Fall behind? Finish the project first",
+          "p": "Stations build on each other. If a month slips, finish the project before moving on; topics without a project do not stick."
+        }
+      ]
+    },
+    {
+      "title": "What changed for 2027",
+      "intro": "The classic path of Linux, containers, Kubernetes and CI/CD still matters. These shifts are layered on top, and they show up across this roadmap.",
+      "tiles": [
+        {
+          "h": "Platform engineering is the job",
+          "p": "Teams are building internal developer platforms with self-service golden paths. Learn to treat infrastructure as a product with users."
+        },
+        {
+          "h": "AI agents join the pipeline",
+          "p": "Agents now write code, open pull requests and respond to alerts. DevOps engineers set the guardrails, permissions and reviews around them."
+        },
+        {
+          "h": "Supply chain security is required",
+          "p": "SBOMs, signed artifacts and provenance are moving from nice-to-have to audit requirement."
+        },
+        {
+          "h": "Inference and cost run together",
+          "p": "Serving AI models on GPUs makes FinOps a daily concern. Knowing what a workload costs is now an engineering skill."
+        }
+      ]
+    }
+  ]
+}

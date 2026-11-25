@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap</title>
+<meta property="og:title" content="Interactive learning roadmap">
+<meta property="og:description" content="Step-by-step stations with projects, free resources and progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><a class="brand" href="./"><i></i><span class="sn">techgal.friend</span></a><nav><a href="./#roadmaps">All roadmaps</a><button type="button" id="share">Copy link</button></nav></header>
+<div class="igtip" id="igtip" hidden><div class="wrap">Opened from Instagram? Tap <b>⋯</b> then <b>Open in external browser</b> so your progress sticks, or <a href="#save">save a progress code</a>.</div></div>
+<main id="app">
+<section class="band" style="padding-bottom:8px">
+ <div class="wrap">
+  <div class="top">
+   <div><h1 id="title">Loading roadmap</h1><p class="lede" id="intro"></p></div>
+   <div class="prog" aria-live="polite"><div><b id="pct">0%</b> <span id="cnt" style="color:var(--mut)"></span></div><div class="bar" id="bar"></div><div class="legend" id="legend"></div></div>
+  </div>
+  <div class="fig" id="fig"><svg id="map" role="group" aria-label="Roadmap metro map"></svg></div>
+  <article class="panel" id="panel" aria-live="polite"></article>
+ </div>
+</section>
+<div id="sections"></div>
+<section class="band" id="save" style="padding-top:24px">
+ <div class="wrap">
+  <div class="box savebox">
+   <h3>Save or move your progress</h3>
+   <p>Your ticks are saved in this browser only. To continue on another device or browser, copy your progress code and paste it there.</p>
+   <div class="row"><button type="button" class="solid" id="copycode">Copy my progress code</button><input id="codeout" readonly aria-label="Your progress code" hidden></div>
+   <div class="row"><input id="codein" placeholder="Paste a progress code" aria-label="Paste a progress code" autocomplete="off"><button type="button" id="loadcode">Load progress</button></div>
+   <p id="codemsg" role="status" class="msg"></p>
+  </div>
+ </div>
+</section>
+<section class="band" style="padding-top:0"><footer class="wrap"><span>Share the link; everyone tracks their own progress.</span><button id="reset" type="button">Reset my progress</button></footer></section>
+</main>
+<script src="assets/common.js"></script>
+<script src="assets/roadmap.js"></script>
+</body>
+</html>
