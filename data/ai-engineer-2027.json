@@ -1,0 +1,493 @@
+{
+  "id": "ai-engineer-2027",
+  "title": "The 2027 AI Engineer roadmap",
+  "intro": "Six months from solid Python to shipping secure, evaluated AI products: RAG, agents, MCP, evals and production. Built for developers, not researchers.",
+  "phases": [
+    "Foundations",
+    "Build with LLMs",
+    "Ship it"
+  ],
+  "stations": [
+    {
+      "id": "python",
+      "label": "Weeks 1–2",
+      "tag": "W1–2",
+      "short": "Python",
+      "title": "Python for AI applications",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "AI engineering is software engineering. You will spend most of your time writing glue code, APIs and tests around models, so solid Python comes first.",
+      "topics": [
+        "Types, functions, classes and error handling",
+        "Virtual environments and dependency management (uv or pip)",
+        "Async code with asyncio for parallel API calls",
+        "Calling REST APIs and handling JSON",
+        "Data validation with Pydantic",
+        "Building a small API with FastAPI",
+        "Writing tests with pytest",
+        "Git, pull requests and clean READMEs"
+      ],
+      "project": "Build a FastAPI service with one endpoint that validates input with Pydantic, calls a public API, and returns a typed response. Include tests and a Dockerfile.",
+      "resources": [
+        {
+          "name": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/",
+          "note": "Official, free"
+        },
+        {
+          "name": "FastAPI docs",
+          "url": "https://fastapi.tiangolo.com",
+          "note": "The standard for Python APIs"
+        },
+        {
+          "name": "Pydantic docs",
+          "url": "https://docs.pydantic.dev",
+          "note": "Data validation"
+        }
+      ],
+      "learn": [
+        "https://docs.python.org/3/tutorial/",
+        "https://docs.astral.sh/uv/",
+        "https://docs.python.org/3/library/asyncio.html",
+        "https://realpython.com/api-integration-in-python/",
+        "https://docs.pydantic.dev",
+        "https://fastapi.tiangolo.com/tutorial/",
+        "https://docs.pytest.org",
+        "https://git-scm.com/book"
+      ]
+    },
+    {
+      "id": "llms",
+      "label": "Weeks 3–4",
+      "tag": "W3–4",
+      "short": "How LLMs work",
+      "title": "How large language models work",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "You do not need to train models, but you do need an accurate mental model of what they are doing, or you will not be able to debug them.",
+      "topics": [
+        "Tokens, tokenizers and context windows",
+        "Embeddings and vector similarity",
+        "Transformers and attention at a high level",
+        "Sampling: temperature, top-p, max tokens",
+        "Pre-training, fine-tuning and preference training",
+        "Why models hallucinate and how to reduce it",
+        "Hosted APIs vs open-weight models",
+        "Reading pricing: input, output and cached tokens"
+      ],
+      "project": "Write a notebook that compares the same prompts across two models and three temperatures, counts tokens and cost, and explains the differences you see.",
+      "resources": [
+        {
+          "name": "Neural Networks: Zero to Hero",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "note": "Andrej Karpathy, free videos"
+        },
+        {
+          "name": "Hugging Face LLM Course",
+          "url": "https://huggingface.co/learn/llm-course",
+          "note": "Free, hands-on"
+        },
+        {
+          "name": "3Blue1Brown: neural networks",
+          "url": "https://www.3blue1brown.com/topics/neural-networks",
+          "note": "Visual intuition"
+        }
+      ],
+      "learn": [
+        "https://huggingface.co/learn/llm-course",
+        "https://huggingface.co/learn/llm-course",
+        "https://www.3blue1brown.com/topics/neural-networks",
+        "https://huggingface.co/learn/llm-course",
+        "https://karpathy.ai/zero-to-hero.html",
+        "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "https://ollama.com",
+        "https://docs.claude.com/en/docs/about-claude/pricing"
+      ]
+    },
+    {
+      "id": "prompting",
+      "label": "Weeks 5–6",
+      "tag": "W5–6",
+      "short": "Prompting",
+      "title": "Prompt and context engineering",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "The quality of what you send the model decides the quality of what comes back. Context engineering means choosing the right instructions, examples and data for every call.",
+      "topics": [
+        "System prompts, roles and clear instructions",
+        "Few-shot examples and output formats",
+        "Structured outputs and JSON schemas",
+        "Prompt chaining and decomposition",
+        "Managing long context and summarising history",
+        "Prompt caching to cut cost and latency",
+        "Versioning prompts like code",
+        "Streaming responses to a UI"
+      ],
+      "project": "Build a support-ticket triage tool that returns validated JSON (category, urgency, summary) for any ticket, with prompts stored and versioned in the repo.",
+      "resources": [
+        {
+          "name": "Claude prompt engineering guide",
+          "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "note": "Anthropic docs"
+        },
+        {
+          "name": "OpenAI platform docs",
+          "url": "https://platform.openai.com/docs",
+          "note": "OpenAI API guides"
+        },
+        {
+          "name": "Gemini API docs",
+          "url": "https://ai.google.dev/gemini-api/docs",
+          "note": "Google API guides"
+        }
+      ],
+      "learn": [
+        "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "https://platform.openai.com/docs",
+        "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "https://docs.claude.com/en/docs/build-with-claude/context-windows",
+        "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+        "https://www.promptfoo.dev",
+        "https://docs.claude.com/en/docs/build-with-claude/streaming"
+      ]
+    },
+    {
+      "id": "rag",
+      "label": "Weeks 7–9",
+      "tag": "W7–9",
+      "short": "RAG",
+      "title": "Retrieval-augmented generation (RAG)",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Most business AI apps answer questions over private data. RAG is how you ground a model in your documents instead of hoping it remembers.",
+      "topics": [
+        "Chunking strategies for different document types",
+        "Embedding models and how to choose one",
+        "Vector databases and pgvector",
+        "Hybrid search: keywords plus vectors",
+        "Re-ranking retrieved results",
+        "Citations and grounding answers in sources",
+        "Access control: users only retrieve what they may see",
+        "Measuring retrieval quality (recall, precision)"
+      ],
+      "project": "Build a chat-with-your-docs app over a real document set using Postgres with pgvector, hybrid search and citations, then measure how often the right chunk is retrieved.",
+      "resources": [
+        {
+          "name": "pgvector",
+          "url": "https://github.com/pgvector/pgvector",
+          "note": "Vector search in Postgres"
+        },
+        {
+          "name": "Contextual Retrieval",
+          "url": "https://www.anthropic.com/news/contextual-retrieval",
+          "note": "Anthropic engineering post"
+        },
+        {
+          "name": "MTEB leaderboard",
+          "url": "https://huggingface.co/spaces/mteb/leaderboard",
+          "note": "Compare embedding models"
+        }
+      ],
+      "learn": [
+        "https://www.anthropic.com/news/contextual-retrieval",
+        "https://huggingface.co/spaces/mteb/leaderboard",
+        "https://github.com/pgvector/pgvector",
+        "https://www.anthropic.com/news/contextual-retrieval",
+        "https://www.anthropic.com/news/contextual-retrieval",
+        "https://docs.claude.com/en/docs/build-with-claude/citations",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://hamel.dev/blog/posts/evals/"
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Weeks 10–12",
+      "tag": "W10–12",
+      "short": "Agents & MCP",
+      "title": "Tool use, MCP and agents",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Agents let models take actions: call APIs, query databases, write files. Most new AI roles now ask for hands-on agent experience.",
+      "topics": [
+        "Function calling and tool schemas",
+        "The agent loop: plan, act, observe",
+        "Model Context Protocol (MCP): clients, servers, tools",
+        "Building your own MCP server",
+        "Workflows vs autonomous agents: when to use which",
+        "Memory and state across steps",
+        "Multi-agent patterns and hand-offs",
+        "Human approval before risky actions"
+      ],
+      "project": "Build an MCP server that exposes two tools from a real API, connect it to an agent, and add a human-approval step before any action that changes data.",
+      "resources": [
+        {
+          "name": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "note": "Anthropic, practical patterns"
+        },
+        {
+          "name": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io",
+          "note": "Now hosted by the Linux Foundation's Agentic AI Foundation"
+        }
+      ],
+      "learn": [
+        "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://modelcontextprotocol.io",
+        "https://modelcontextprotocol.io",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/"
+      ]
+    },
+    {
+      "id": "evals",
+      "label": "Weeks 13–14",
+      "tag": "W13–14",
+      "short": "Evals",
+      "title": "Evaluations and testing",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Without evals you are guessing whether a change made things better. Strong eval habits are the clearest sign of a senior AI engineer.",
+      "topics": [
+        "Building a golden test set from real examples",
+        "Code-based checks vs LLM-as-judge",
+        "Calibrating judges against human labels",
+        "Error analysis: reading failures by category",
+        "Regression tests in CI for prompts and models",
+        "Comparing models on your own data",
+        "Tracking quality, latency and cost together",
+        "Online evals and user feedback loops"
+      ],
+      "project": "Create a 50-example eval set for your RAG or agent project, run it in GitHub Actions on every pull request, and publish a before/after report for one improvement.",
+      "resources": [
+        {
+          "name": "Your AI product needs evals",
+          "url": "https://hamel.dev/blog/posts/evals/",
+          "note": "Hamel Husain"
+        },
+        {
+          "name": "promptfoo",
+          "url": "https://www.promptfoo.dev",
+          "note": "Open-source eval and red-team tool"
+        }
+      ],
+      "learn": [
+        "https://hamel.dev/blog/posts/evals/",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://www.promptfoo.dev",
+        "https://www.promptfoo.dev",
+        "https://langfuse.com",
+        "https://langfuse.com"
+      ]
+    },
+    {
+      "id": "production",
+      "label": "Weeks 15–17",
+      "tag": "W15–17",
+      "short": "Production",
+      "title": "Shipping AI to production",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "Demos are easy; reliable products are not. This station covers what breaks when real users arrive.",
+      "topics": [
+        "Latency: streaming, parallel calls, smaller models",
+        "Cost controls: caching, routing, token budgets",
+        "Rate limits, retries, timeouts and fallbacks",
+        "Tracing LLM calls with OpenTelemetry",
+        "Logging prompts and outputs safely (no secrets or PII)",
+        "Deploying with containers and CI/CD",
+        "Feature flags and gradual rollouts for prompt changes",
+        "Monitoring quality drift after launch"
+      ],
+      "project": "Deploy your app to the cloud with tracing, a monthly cost cap, a fallback model, and a dashboard showing latency, cost per request and eval score.",
+      "resources": [
+        {
+          "name": "OpenTelemetry GenAI conventions",
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+          "note": "Standard LLM telemetry"
+        },
+        {
+          "name": "Langfuse",
+          "url": "https://langfuse.com",
+          "note": "Open-source LLM observability"
+        }
+      ],
+      "learn": [
+        "https://docs.claude.com/en/docs/build-with-claude/streaming",
+        "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+        "https://docs.claude.com/en/docs/api/rate-limits",
+        "https://github.com/open-telemetry/semantic-conventions-genai",
+        "https://owasp.org/www-project-top-ten/",
+        "https://docs.docker.com/get-started/",
+        "https://martinfowler.com/articles/feature-toggles.html",
+        "https://langfuse.com"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Weeks 18–19",
+      "tag": "W18–19",
+      "short": "AI security",
+      "title": "Security and guardrails",
+      "phase": 2,
+      "duration": "2 weeks",
+      "why": "Prompt injection is still the top risk in LLM applications, and agents with tools raise the stakes. Every AI engineer now needs security basics.",
+      "topics": [
+        "OWASP Top 10 for LLM Applications (2026 edition)",
+        "OWASP Top 10 for Agentic Applications",
+        "Direct and indirect prompt injection",
+        "Least-privilege tools and scoped credentials",
+        "Output validation before acting or rendering",
+        "PII redaction and data retention",
+        "Guardrail models and content filters",
+        "Red-teaming your own app"
+      ],
+      "project": "Attack your own agent with ten prompt-injection attempts (including one hidden in a retrieved document), fix what gets through, and document the results.",
+      "resources": [
+        {
+          "name": "OWASP Top 10 for LLM Applications",
+          "url": "https://genai.owasp.org/llm-top-10/",
+          "note": "OWASP GenAI Security Project"
+        },
+        {
+          "name": "OWASP Top 10 for Agentic Applications",
+          "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+          "note": "Released December 2025"
+        },
+        {
+          "name": "Gandalf",
+          "url": "https://gandalf.lakera.ai",
+          "note": "Prompt-injection practice game"
+        }
+      ],
+      "learn": [
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://github.com/NVIDIA/garak"
+      ]
+    },
+    {
+      "id": "open-models",
+      "label": "Weeks 20–22",
+      "tag": "W20–22",
+      "short": "Open models",
+      "title": "Open-weight models and fine-tuning",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "Running models yourself helps with privacy, cost and latency. Fine-tuning is sometimes the right answer, but usually only after prompting and RAG.",
+      "topics": [
+        "Running models locally with Ollama",
+        "Quantisation and what it trades away",
+        "Serving with vLLM and OpenAI-compatible APIs",
+        "When to fine-tune vs prompt vs RAG",
+        "LoRA and parameter-efficient fine-tuning",
+        "Building a clean training dataset",
+        "Evaluating a fine-tuned model against the base",
+        "Model licences and acceptable-use terms"
+      ],
+      "project": "Fine-tune a small open model with LoRA on a narrow task, serve it with vLLM, and compare it against a hosted model on your eval set for quality, cost and latency.",
+      "resources": [
+        {
+          "name": "Ollama",
+          "url": "https://ollama.com",
+          "note": "Run models locally"
+        },
+        {
+          "name": "vLLM docs",
+          "url": "https://docs.vllm.ai",
+          "note": "Fast open-source inference"
+        },
+        {
+          "name": "Hugging Face PEFT",
+          "url": "https://huggingface.co/docs/peft",
+          "note": "LoRA and friends"
+        }
+      ],
+      "learn": [
+        "https://ollama.com",
+        "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+        "https://docs.vllm.ai",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://huggingface.co/docs/peft",
+        "https://huggingface.co/docs/datasets",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://huggingface.co/docs/hub/repositories-licenses"
+      ]
+    },
+    {
+      "id": "capstone",
+      "label": "Weeks 23–26",
+      "tag": "W23–26",
+      "short": "Capstone",
+      "title": "Capstone and job search",
+      "phase": 2,
+      "duration": "4 weeks",
+      "why": "Bring everything together into one product that shows you can build, evaluate, secure and ship AI end to end.",
+      "topics": [
+        "Pick a real problem with real users",
+        "Design doc: architecture, risks, eval plan",
+        "RAG or agent with at least two tools",
+        "Eval suite running in CI",
+        "Tracing, cost tracking and guardrails",
+        "Two-minute demo video",
+        "Write-up of trade-offs and results",
+        "Apply with the project front and centre"
+      ],
+      "project": "Ship a deployed AI product with a public repo, eval results, architecture diagram, security notes and demo video. Share it and use it in every application.",
+      "resources": [
+        {
+          "name": "roadmap.sh AI Engineer",
+          "url": "https://roadmap.sh/ai-engineer",
+          "note": "Community reference map"
+        }
+      ],
+      "cert": "Optional: AWS Certified Generative AI Developer – Professional (AIP-C01) or Microsoft AI-103 (Azure AI App and Agent Developer Associate)",
+      "learn": [
+        "https://roadmap.sh/projects",
+        "https://adr.github.io",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://www.promptfoo.dev",
+        "https://langfuse.com",
+        "https://www.loom.com",
+        "https://dev.to",
+        "https://www.techinterviewhandbook.org/resume/"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to use this roadmap",
+      "intro": "Steady weekly hours beat weekend marathons. Tick topics as you go and finish every project.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with a project. Put it on GitHub with a README, a diagram and what you would improve next."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post short write-ups of what broke and how you fixed it. Proof of work is what gets entry-level candidates hired now."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let assistants explain errors and draft code, then read every line. Interviews test what you understand."
+        },
+        {
+          "h": "Check certification pages before booking",
+          "p": "Exam versions change often. Confirm the current exam code and objectives on the official page before you study."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

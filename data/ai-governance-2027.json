@@ -1,0 +1,373 @@
+{
+  "id": "ai-governance-2027",
+  "title": "The 2027 AI Governance & GRC roadmap",
+  "intro": "A low-code route into tech: governance, risk and compliance foundations, then AI risk frameworks, AI law and running a real AI governance program.",
+  "phases": [
+    "GRC foundations",
+    "AI governance",
+    "Practice"
+  ],
+  "stations": [
+    {
+      "id": "grc",
+      "label": "Weeks 1–3",
+      "tag": "W1–3",
+      "short": "GRC basics",
+      "title": "Governance, risk and compliance fundamentals",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "GRC is a way into tech without heavy coding. AI governance builds directly on it.",
+      "topics": [
+        "Risk, controls and risk appetite",
+        "Policies, standards and procedures",
+        "Risk registers and risk scoring",
+        "Three lines model",
+        "Audit evidence and testing controls",
+        "Third-party and vendor risk"
+      ],
+      "project": "Build a risk register for a fictional SaaS startup with ten risks, owners, controls and ratings.",
+      "resources": [
+        {
+          "name": "NIST Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework",
+          "note": "CSF 2.0"
+        },
+        {
+          "name": "ISACA",
+          "url": "https://www.isaca.org",
+          "note": "Audit and governance body"
+        }
+      ],
+      "learn": [
+        "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+        "https://www.nist.gov/cyberframework",
+        "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+        "https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/",
+        "https://www.isaca.org",
+        "https://www.cisa.gov/topics/information-communications-technology-supply-chain-security"
+      ]
+    },
+    {
+      "id": "frameworks",
+      "label": "Weeks 4–6",
+      "tag": "W4–6",
+      "short": "Frameworks",
+      "title": "Security frameworks and audits",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "Companies prove trust through frameworks and audits. Mapping one framework to another is a daily GRC task.",
+      "topics": [
+        "NIST CSF 2.0",
+        "ISO/IEC 27001:2022",
+        "SOC 2 Trust Services Criteria",
+        "CIS Controls",
+        "Control mapping across frameworks",
+        "Evidence automation (GRC engineering)"
+      ],
+      "project": "Map ten controls from your startup to NIST CSF 2.0, ISO 27001 and SOC 2 in one spreadsheet.",
+      "resources": [
+        {
+          "name": "CIS Controls",
+          "url": "https://www.cisecurity.org/controls",
+          "note": "Free"
+        },
+        {
+          "name": "ISO/IEC 27001",
+          "url": "https://www.iso.org/standard/27001",
+          "note": "Official standard page"
+        }
+      ],
+      "learn": [
+        "https://www.nist.gov/cyberframework",
+        "https://www.iso.org/standard/27001",
+        "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+        "https://www.cisecurity.org/controls",
+        "https://csrc.nist.gov/projects/olir",
+        "https://github.com/usnistgov/OSCAL"
+      ]
+    },
+    {
+      "id": "privacy",
+      "label": "Weeks 7–8",
+      "tag": "W7–8",
+      "short": "Privacy",
+      "title": "Privacy foundations",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "Most AI risk involves personal data. Privacy law is the foundation of AI governance.",
+      "topics": [
+        "GDPR principles and lawful bases",
+        "US state privacy laws (California CPRA and others)",
+        "Data mapping and records of processing",
+        "Privacy impact assessments",
+        "Privacy by design",
+        "Data subject rights"
+      ],
+      "project": "Write a data map and privacy impact assessment for a customer-support chatbot.",
+      "resources": [
+        {
+          "name": "GDPR text",
+          "url": "https://gdpr-info.eu",
+          "note": "Readable full text"
+        },
+        {
+          "name": "California Privacy Protection Agency",
+          "url": "https://cppa.ca.gov",
+          "note": "Official"
+        },
+        {
+          "name": "IAPP",
+          "url": "https://iapp.org",
+          "note": "Privacy and AI governance body"
+        }
+      ],
+      "learn": [
+        "https://gdpr-info.eu",
+        "https://cppa.ca.gov",
+        "https://gdpr-info.eu/art-30-gdpr/",
+        "https://gdpr-info.eu/art-35-gdpr/",
+        "https://gdpr-info.eu/art-25-gdpr/",
+        "https://gdpr-info.eu/chapter-3/"
+      ]
+    },
+    {
+      "id": "ai-basics",
+      "label": "Weeks 9–10",
+      "tag": "W9–10",
+      "short": "How AI works",
+      "title": "How AI works, for governance professionals",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "You cannot govern what you do not understand. You need enough technical depth to ask engineers the right questions.",
+      "topics": [
+        "Machine learning vs generative AI",
+        "Training data, bias and data quality",
+        "RAG and agents in plain language",
+        "Failure modes: hallucination, drift, prompt injection",
+        "Model cards and documentation",
+        "Human oversight patterns"
+      ],
+      "project": "Interview a developer (or read a public model card) and write a one-page risk summary of an AI system in plain language.",
+      "resources": [
+        {
+          "name": "Elements of AI",
+          "url": "https://www.elementsofai.com",
+          "note": "Free, non-technical"
+        },
+        {
+          "name": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "note": "Free"
+        }
+      ],
+      "learn": [
+        "https://www.elementsofai.com",
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://huggingface.co/docs/hub/model-cards",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    },
+    {
+      "id": "ai-frameworks",
+      "label": "Weeks 11–13",
+      "tag": "W11–13",
+      "short": "AI frameworks",
+      "title": "AI risk frameworks and standards",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Frameworks turn principles into repeatable practice. These are the ones employers name in job ads.",
+      "topics": [
+        "NIST AI RMF 1.0 (NIST is revising it) and Playbook",
+        "NIST Generative AI Profile (NIST AI 600-1)",
+        "ISO/IEC 42001:2023 AI management systems",
+        "NIST Cyber AI Profile (preliminary draft)",
+        "OWASP AI security guidance for risk teams",
+        "Mapping AI controls to existing frameworks"
+      ],
+      "project": "Run a NIST AI RMF assessment (Govern, Map, Measure, Manage) on your chatbot and list gaps against ISO/IEC 42001.",
+      "resources": [
+        {
+          "name": "NIST AI RMF",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "note": "Official"
+        },
+        {
+          "name": "NIST AI 600-1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+          "note": "Generative AI Profile"
+        },
+        {
+          "name": "ISO/IEC 42001",
+          "url": "https://www.iso.org/standard/42001",
+          "note": "Official standard page"
+        }
+      ],
+      "learn": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "https://www.iso.org/standard/42001",
+        "https://csrc.nist.gov/pubs/ir/8596/iprd",
+        "https://genai.owasp.org",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    },
+    {
+      "id": "regulation",
+      "label": "Weeks 14–16",
+      "tag": "W14–16",
+      "short": "AI laws",
+      "title": "AI regulation",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "AI law is moving fast and dates keep shifting. Learn the structure, and learn to track changes.",
+      "topics": [
+        "EU AI Act risk tiers and roles (provider, deployer)",
+        "EU AI Act dates: bans from Feb 2025, general-purpose AI rules from Aug 2025, transparency duties from Aug 2026",
+        "High-risk rules now delayed to Dec 2027 (Annex III) and Aug 2028 (Annex I) by the 2026 Digital Omnibus",
+        "Colorado's replacement AI law (SB 26-189), effective Jan 1, 2027",
+        "Other US state and sector rules",
+        "Building a regulatory change log"
+      ],
+      "project": "Create a one-page tracker of AI laws that apply to your fictional company, with dates, obligations and owners.",
+      "resources": [
+        {
+          "name": "EU AI Act (official text)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+          "note": "EUR-Lex; check amendments"
+        },
+        {
+          "name": "IAPP",
+          "url": "https://iapp.org",
+          "note": "AI law trackers and news"
+        }
+      ],
+      "learn": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+        "https://iapp.org",
+        "https://leg.colorado.gov/bills/sb26-189",
+        "https://iapp.org",
+        "https://iapp.org"
+      ]
+    },
+    {
+      "id": "program",
+      "label": "Weeks 17–20",
+      "tag": "W17–20",
+      "short": "Run a program",
+      "title": "Running an AI governance program",
+      "phase": 2,
+      "duration": "4 weeks",
+      "why": "The job is making AI use safe and fast at the same time. That means simple processes people will follow.",
+      "topics": [
+        "AI use-case inventory",
+        "Intake and risk tiering",
+        "AI impact assessments",
+        "Vendor AI due diligence",
+        "Acceptable-use policy for AI tools",
+        "Monitoring, incidents and metrics",
+        "Training and awareness",
+        "Automating evidence collection"
+      ],
+      "project": "Design an AI intake form, risk-tiering rules and an acceptable-use policy, and test them on five realistic use cases.",
+      "resources": [
+        {
+          "name": "NIST AI RMF Playbook",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "note": "Suggested actions"
+        }
+      ],
+      "learn": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://iapp.org",
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://www.elementsofai.com",
+        "https://github.com/usnistgov/OSCAL"
+      ]
+    },
+    {
+      "id": "certify",
+      "label": "Weeks 21–26",
+      "tag": "W21–26",
+      "short": "Cert & capstone",
+      "title": "Certification and capstone",
+      "phase": 2,
+      "duration": "6 weeks",
+      "why": "Finish with a recognised credential and a governance pack you can show in interviews.",
+      "topics": [
+        "Choose a certification that fits your background",
+        "Study the body of knowledge",
+        "Practice questions",
+        "Capstone governance pack",
+        "Portfolio write-up",
+        "Apply for GRC and AI governance roles"
+      ],
+      "project": "Publish an AI governance pack for your fictional company: inventory, policy, risk tiers, one completed impact assessment and a regulatory tracker.",
+      "resources": [
+        {
+          "name": "IAPP AIGP",
+          "url": "https://iapp.org/certify/aigp",
+          "note": "AI Governance Professional"
+        },
+        {
+          "name": "ISACA AAIA",
+          "url": "https://www.isaca.org/credentialing/aaia",
+          "note": "For experienced auditors"
+        }
+      ],
+      "cert": "IAPP AIGP (open to newcomers); ISACA AAIA, AAISM or AAIR if you already hold a qualifying audit, security or risk credential",
+      "learn": [
+        "https://iapp.org/certify/aigp",
+        "https://iapp.org/certify/aigp",
+        "https://iapp.org/certify/aigp",
+        "https://www.iso.org/standard/42001",
+        "https://dev.to",
+        "https://www.techinterviewhandbook.org/resume/"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to use this roadmap",
+      "intro": "Steady weekly hours beat weekend marathons. Tick topics as you go and finish every project.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with a project. Put it on GitHub with a README, a diagram and what you would improve next."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post short write-ups of what broke and how you fixed it. Proof of work is what gets entry-level candidates hired now."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let assistants explain errors and draft code, then read every line. Interviews test what you understand."
+        },
+        {
+          "h": "Check certification pages before booking",
+          "p": "Exam versions change often. Confirm the current exam code and objectives on the official page before you study."
+        }
+      ]
+    },
+    {
+      "title": "Laws change often",
+      "intro": "Dates on this page were checked in November 2026. Always confirm with official sources before advising anyone.",
+      "tiles": [
+        {
+          "h": "Not legal advice",
+          "p": "This roadmap teaches structure and skills. Legal questions belong with qualified counsel."
+        },
+        {
+          "h": "Track the source",
+          "p": "Use official texts and regulator pages, and log every change with a date."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

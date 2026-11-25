@@ -1,6 +1,6 @@
 {
   "siteName": "techgal.friend",
-  "tagline": "Free, interactive roadmaps for cloud, DevOps and AI careers. Pick a line, ride it station by station, and track your progress as you go.",
+  "tagline": "Free, interactive roadmaps for cloud, DevOps, security and AI careers. Pick a line, ride it station by station, and track your progress as you go.",
   "instagram": "https://www.instagram.com/techgal.friend/",
   "roadmaps": [
     {
@@ -12,28 +12,60 @@
       "status": "live"
     },
     {
-      "id": "cloud-engineer-2027",
-      "title": "Cloud Engineer 2027",
-      "blurb": "Networking, identity, compute and architecture on AWS, Azure or GCP, built toward an associate-level certification.",
+      "id": "ai-engineer-2027",
+      "title": "AI Engineer 2027",
+      "blurb": "The fastest-growing tech role. Build, evaluate, secure and ship LLM apps with RAG, agents and MCP.",
       "length": "6 months",
       "color": 1,
-      "status": "soon"
+      "status": "live"
+    },
+    {
+      "id": "ai-security-2027",
+      "title": "AI & Cloud Security 2027",
+      "blurb": "Cloud security foundations, then the new frontier: prompt injection, agent security and AI red teaming.",
+      "length": "6 months",
+      "color": 3,
+      "status": "live"
+    },
+    {
+      "id": "ai-platform-2027",
+      "title": "AI Platform Engineer 2027",
+      "blurb": "The next step after DevOps: GPUs on Kubernetes, model serving, inference gateways and AI cost control.",
+      "length": "6 months",
+      "color": 4,
+      "status": "live"
+    },
+    {
+      "id": "cloud-engineer-2027",
+      "title": "Cloud Engineer 2027",
+      "blurb": "IAM, networking, compute, data and automation, ending with an associate certification and a portfolio.",
+      "length": "6 months",
+      "color": 5,
+      "status": "live"
     },
     {
       "id": "kubernetes-90-days",
       "title": "Kubernetes in 90 days",
-      "blurb": "A focused sprint from first pod to production-ready clusters and the CKA exam.",
-      "length": "3 months",
+      "blurb": "A 13-week sprint from first pod to production clusters and the CKA, updated for Gateway API.",
+      "length": "13 weeks",
       "color": 2,
-      "status": "soon"
+      "status": "live"
     },
     {
-      "id": "ai-platform-engineer-2027",
-      "title": "AI Platform Engineer 2027",
-      "blurb": "Serve models, run GPUs, wire up agents safely and keep inference costs under control.",
+      "id": "breaking-into-tech-2027",
+      "title": "Breaking into Tech 2027",
+      "blurb": "A 12-week starter for career changers: basics, proof of work, and landing your first role.",
+      "length": "12 weeks",
+      "color": 0,
+      "status": "live"
+    },
+    {
+      "id": "ai-governance-2027",
+      "title": "AI Governance & GRC 2027",
+      "blurb": "A low-code route into tech: GRC foundations, AI risk frameworks, AI law and running a governance program.",
       "length": "6 months",
-      "color": 3,
-      "status": "soon"
+      "color": 1,
+      "status": "live"
     }
   ]
 }

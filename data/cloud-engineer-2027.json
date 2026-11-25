@@ -1,0 +1,389 @@
+{
+  "id": "cloud-engineer-2027",
+  "title": "The 2027 Cloud Engineer roadmap",
+  "intro": "Six months to a job-ready cloud engineer: IAM, networking, compute, data, automation and cost, ending with an associate certification and a real portfolio.",
+  "phases": [
+    "Foundations",
+    "Core services",
+    "Automate and certify"
+  ],
+  "stations": [
+    {
+      "id": "prereqs",
+      "label": "Weeks 1–3",
+      "tag": "W1–3",
+      "short": "Prereqs",
+      "title": "Linux, networking and scripting",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "Every cloud service is built on Linux and networking. A few weeks here makes every later station easier.",
+      "topics": [
+        "Linux command line and permissions",
+        "Processes, services and logs",
+        "IP addresses, subnets and CIDR",
+        "DNS, HTTP and TLS",
+        "SSH keys",
+        "Bash or Python scripting",
+        "Git basics"
+      ],
+      "project": "Set up a Linux VM, serve a web page over HTTPS with Nginx, and automate a backup with a script and cron.",
+      "resources": [
+        {
+          "name": "Linux Journey",
+          "url": "https://linuxjourney.com",
+          "note": "Free"
+        },
+        {
+          "name": "Learn to Cloud",
+          "url": "https://learntocloud.guide",
+          "note": "Free cloud learning guide"
+        },
+        {
+          "name": "High Performance Browser Networking",
+          "url": "https://hpbn.co",
+          "note": "Free book"
+        }
+      ],
+      "learn": [
+        "https://linuxjourney.com",
+        "https://linuxjourney.com",
+        "https://hpbn.co/building-blocks-of-tcp/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "https://www.ssh.com/academy/ssh/keygen",
+        "https://linuxcommand.org/tlcl.php",
+        "https://git-scm.com/book"
+      ]
+    },
+    {
+      "id": "concepts",
+      "label": "Weeks 4–5",
+      "tag": "W4–5",
+      "short": "Cloud basics",
+      "title": "Cloud concepts and account setup",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "Pick one provider and go deep. AWS has the most job listings; Azure is common in enterprises. Concepts transfer between them.",
+      "topics": [
+        "Shared responsibility model",
+        "Regions, availability zones and edge",
+        "Pricing models: on-demand, reserved, spot, savings plans",
+        "Free tier and billing alarms (set these first)",
+        "Root account protection and MFA",
+        "Multi-account setup",
+        "Well-Architected pillars",
+        "CLI and console basics"
+      ],
+      "project": "Create an account with MFA on root, a billing alarm, an admin user via SSO, and a diagram of how you would split accounts for dev and prod.",
+      "resources": [
+        {
+          "name": "AWS Free Tier",
+          "url": "https://aws.amazon.com/free/",
+          "note": "Check limits before you build"
+        },
+        {
+          "name": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws",
+          "note": "Free training"
+        },
+        {
+          "name": "AWS Well-Architected",
+          "url": "https://aws.amazon.com/architecture/well-architected/",
+          "note": "Design principles"
+        }
+      ],
+      "cert": "Optional first cert: AWS Certified Cloud Practitioner (CLF-C02)",
+      "learn": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://aws.amazon.com/pricing/",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://aws.amazon.com/architecture/well-architected/",
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      ]
+    },
+    {
+      "id": "iam",
+      "label": "Weeks 6–7",
+      "tag": "W6–7",
+      "short": "IAM",
+      "title": "Identity and access management",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Getting permissions right is the most important cloud skill and the most common interview topic.",
+      "topics": [
+        "Users, groups, roles and policies",
+        "Least privilege",
+        "Roles for services and workloads",
+        "Federation and SSO",
+        "Policy evaluation logic",
+        "Access keys vs temporary credentials",
+        "Auditing who did what"
+      ],
+      "project": "Write least-privilege policies for an app that reads one bucket and writes one table, and prove with tests that everything else is denied.",
+      "resources": [
+        {
+          "name": "AWS IAM best practices",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "note": "Official"
+        },
+        {
+          "name": "flaws.cloud",
+          "url": "http://flaws.cloud",
+          "note": "Learn from real mistakes"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Weeks 8–10",
+      "tag": "W8–10",
+      "short": "Networking",
+      "title": "Cloud networking",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Networking is where most cloud engineers get stuck, and where strong ones stand out.",
+      "topics": [
+        "VPCs, subnets and route tables",
+        "Internet and NAT gateways",
+        "Security groups vs network ACLs",
+        "Load balancers (layer 4 and 7)",
+        "Private endpoints for services",
+        "Peering and transit gateways",
+        "DNS and private hosted zones",
+        "Hybrid connectivity: VPN and direct links"
+      ],
+      "project": "Build a three-tier network by hand once, then again in Terraform: public load balancer, private app subnets, isolated database subnets, no public IPs on servers.",
+      "resources": [
+        {
+          "name": "Amazon VPC user guide",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+          "note": "Official"
+        },
+        {
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/training/",
+          "note": "Azure equivalents"
+        },
+        {
+          "name": "Google Skills",
+          "url": "https://www.skills.google",
+          "note": "Google Cloud labs (formerly Cloud Skills Boost)"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      ]
+    },
+    {
+      "id": "compute",
+      "label": "Weeks 11–13",
+      "tag": "W11–13",
+      "short": "Compute",
+      "title": "Compute, containers and serverless",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Knowing which compute option fits which job is what architects are paid for.",
+      "topics": [
+        "Virtual machines and instance types",
+        "Auto Scaling groups",
+        "Serverless functions and event triggers",
+        "Containers on serverless (Fargate, Cloud Run, Container Apps)",
+        "Managed Kubernetes intro",
+        "Choosing between VM, container and function",
+        "Graviton/Arm and cost"
+      ],
+      "project": "Deploy the same small API three ways (VM, container service, function), then compare cost, cold starts and operations effort in a short write-up.",
+      "resources": [
+        {
+          "name": "Cloud Resume Challenge",
+          "url": "https://cloudresumechallenge.dev",
+          "note": "Classic portfolio project"
+        },
+        {
+          "name": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws",
+          "note": "Free labs"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://aws.amazon.com/architecture/well-architected/",
+        "https://aws.amazon.com/ec2/graviton/"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Weeks 14–16",
+      "tag": "W14–16",
+      "short": "Storage & DB",
+      "title": "Storage, databases and resilience",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Data outlives servers. Choosing storage and planning backups is how you avoid the worst kind of outage.",
+      "topics": [
+        "Object storage, lifecycle rules, versioning",
+        "Block and file storage",
+        "Managed relational databases",
+        "NoSQL key-value databases",
+        "Caching",
+        "Backups and point-in-time recovery",
+        "RTO, RPO and multi-AZ vs multi-region",
+        "Encryption at rest and in transit"
+      ],
+      "project": "Add a managed database with automated backups to your app, then restore it to a point in time and document how long recovery took.",
+      "resources": [
+        {
+          "name": "AWS Well-Architected: Reliability",
+          "url": "https://aws.amazon.com/architecture/well-architected/",
+          "note": "Reliability pillar"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://aws.amazon.com/architecture/well-architected/",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ]
+    },
+    {
+      "id": "automate",
+      "label": "Weeks 17–20",
+      "tag": "W17–20",
+      "short": "IaC & ops",
+      "title": "Infrastructure as code, monitoring and cost",
+      "phase": 2,
+      "duration": "4 weeks",
+      "why": "Clicking does not scale. Employers expect cloud engineers to automate, monitor and keep the bill under control.",
+      "topics": [
+        "Terraform: modules, state, environments",
+        "CI/CD for infrastructure changes",
+        "Metrics, logs and alarms",
+        "Dashboards for the things users notice",
+        "Tagging strategy",
+        "Cost Explorer, budgets and anomaly alerts",
+        "Rightsizing and scheduling non-prod"
+      ],
+      "project": "Rebuild everything so far in Terraform with a pipeline, add alarms and a dashboard, and cut the monthly cost of your environment by at least 20%.",
+      "resources": [
+        {
+          "name": "Terraform tutorials",
+          "url": "https://developer.hashicorp.com/terraform/tutorials",
+          "note": "Official"
+        },
+        {
+          "name": "What is FinOps",
+          "url": "https://www.finops.org/introduction/what-is-finops/",
+          "note": "FinOps Foundation"
+        }
+      ],
+      "cert": "Optional: HashiCorp Terraform Associate (004)",
+      "learn": [
+        "https://developer.hashicorp.com/terraform/tutorials/aws-get-started",
+        "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://grafana.com/docs/grafana/latest/",
+        "https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://www.finops.org/introduction/what-is-finops/"
+      ]
+    },
+    {
+      "id": "certify",
+      "label": "Weeks 21–26",
+      "tag": "W21–26",
+      "short": "AI & cert",
+      "title": "Cloud AI services, certification and job search",
+      "phase": 2,
+      "duration": "6 weeks",
+      "why": "Cloud certifications now include AI services. Finish with a recognised associate cert and a portfolio that shows real builds.",
+      "topics": [
+        "Managed AI services (Amazon Bedrock and its Azure and Google equivalents)",
+        "Security basics for AI features",
+        "Exam guide review and practice exams",
+        "Architecture scenario questions",
+        "Portfolio: three projects with diagrams",
+        "Resume and LinkedIn",
+        "Mock interviews"
+      ],
+      "project": "Add an AI feature to your app using a managed AI service, pass an associate-level exam, and publish your three best projects with diagrams.",
+      "resources": [
+        {
+          "name": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws",
+          "note": "Official exam prep"
+        },
+        {
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/training/",
+          "note": "Azure exam prep"
+        },
+        {
+          "name": "Google Skills",
+          "url": "https://www.skills.google",
+          "note": "Google Cloud exam prep"
+        }
+      ],
+      "cert": "AWS Solutions Architect – Associate (SAA-C03), Microsoft AZ-104, or Google Associate Cloud Engineer",
+      "learn": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+        "https://skillbuilder.aws",
+        "https://roadmap.sh/projects",
+        "https://www.techinterviewhandbook.org/resume/",
+        "https://www.techinterviewhandbook.org"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to use this roadmap",
+      "intro": "Steady weekly hours beat weekend marathons. Tick topics as you go and finish every project.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with a project. Put it on GitHub with a README, a diagram and what you would improve next."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post short write-ups of what broke and how you fixed it. Proof of work is what gets entry-level candidates hired now."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let assistants explain errors and draft code, then read every line. Interviews test what you understand."
+        },
+        {
+          "h": "Check certification pages before booking",
+          "p": "Exam versions change often. Confirm the current exam code and objectives on the official page before you study."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

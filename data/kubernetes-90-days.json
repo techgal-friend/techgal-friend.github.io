@@ -1,0 +1,509 @@
+{
+  "id": "kubernetes-90-days",
+  "title": "Kubernetes in 90 days",
+  "intro": "A 13-week sprint from first pod to production-ready clusters and the CKA exam, updated for Gateway API, Helm, Kustomize and the 2026 curriculum.",
+  "phases": [
+    "Month 1: core",
+    "Month 2: operate",
+    "Month 3: production and exam"
+  ],
+  "stations": [
+    {
+      "id": "week-1",
+      "label": "Week 1",
+      "tag": "W1",
+      "short": "Setup",
+      "title": "Architecture and your first cluster",
+      "phase": 0,
+      "duration": "1 week",
+      "why": "Start with the big picture and a cluster on your laptop.",
+      "topics": [
+        "Control plane and node components",
+        "Local cluster with kind",
+        "kubectl config, contexts and namespaces",
+        "Imperative vs declarative",
+        "kubectl explain and docs navigation"
+      ],
+      "project": "Create a three-node kind cluster and label each component of the architecture in your own diagram.",
+      "resources": [
+        {
+          "name": "kind",
+          "url": "https://kind.sigs.k8s.io",
+          "note": "Kubernetes in Docker"
+        },
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Allowed during the CKA exam"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/concepts/architecture/",
+        "https://kind.sigs.k8s.io/docs/user/quick-start/",
+        "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/",
+        "https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/",
+        "https://kubernetes.io/docs/reference/kubectl/"
+      ]
+    },
+    {
+      "id": "week-2",
+      "label": "Week 2",
+      "tag": "W2",
+      "short": "Workloads",
+      "title": "Pods, Deployments and rollouts",
+      "phase": 0,
+      "duration": "1 week",
+      "why": "Deployments are how almost everything runs.",
+      "topics": [
+        "Pods and multi-container pods",
+        "ReplicaSets and Deployments",
+        "Rolling updates and rollbacks",
+        "Labels, selectors and annotations",
+        "Init containers"
+      ],
+      "project": "Deploy an app, roll out a broken version, and roll it back using only kubectl.",
+      "resources": [
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser labs"
+        },
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Allowed during the CKA exam"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/concepts/workloads/pods/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+        "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/",
+        "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+      ]
+    },
+    {
+      "id": "week-3",
+      "label": "Week 3",
+      "tag": "W3",
+      "short": "Networking",
+      "title": "Services, DNS and Gateway API",
+      "phase": 0,
+      "duration": "1 week",
+      "why": "Ingress NGINX was retired in March 2026. Learn Gateway API, the modern way in.",
+      "topics": [
+        "ClusterIP, NodePort, LoadBalancer",
+        "Cluster DNS",
+        "Gateway API: GatewayClass, Gateway, HTTPRoute",
+        "Ingress basics (still on the exam)",
+        "CNI basics"
+      ],
+      "project": "Expose two services through one Gateway with path-based routing.",
+      "resources": [
+        {
+          "name": "Gateway API",
+          "url": "https://gateway-api.sigs.k8s.io",
+          "note": "Official site"
+        },
+        {
+          "name": "Ingress NGINX retirement",
+          "url": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/",
+          "note": "Kubernetes blog"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/concepts/services-networking/service/",
+        "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+        "https://gateway-api.sigs.k8s.io",
+        "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+        "https://kubernetes.io/docs/concepts/cluster-administration/addons/"
+      ]
+    },
+    {
+      "id": "week-4",
+      "label": "Week 4",
+      "tag": "W4",
+      "short": "Config & data",
+      "title": "Configuration and storage",
+      "phase": 0,
+      "duration": "1 week",
+      "why": "Real apps need config, secrets and data that survive restarts.",
+      "topics": [
+        "ConfigMaps and Secrets",
+        "Volumes, PVs and PVCs",
+        "StorageClasses and dynamic provisioning",
+        "StatefulSets",
+        "Access modes and reclaim policies"
+      ],
+      "project": "Run Postgres as a StatefulSet with a PVC, delete the pod, and prove the data survives.",
+      "resources": [
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Allowed during the CKA exam"
+        },
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser labs"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/concepts/configuration/configmap/",
+        "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+        "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+        "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      ]
+    },
+    {
+      "id": "week-5",
+      "label": "Week 5",
+      "tag": "W5",
+      "short": "Scheduling",
+      "title": "Resources and scheduling",
+      "phase": 1,
+      "duration": "1 week",
+      "why": "Scheduling problems are common on the exam and in real outages.",
+      "topics": [
+        "Requests, limits and QoS classes",
+        "Node affinity and pod affinity",
+        "Taints and tolerations",
+        "DaemonSets, Jobs and CronJobs",
+        "Priority classes"
+      ],
+      "project": "Pin a workload to one node pool with taints, run a nightly CronJob, and trigger an eviction by exceeding limits.",
+      "resources": [
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Allowed during the CKA exam"
+        },
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser labs"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+        "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+        "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+        "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+      ]
+    },
+    {
+      "id": "week-6",
+      "label": "Week 6",
+      "tag": "W6",
+      "short": "Helm",
+      "title": "Helm and Kustomize",
+      "phase": 1,
+      "duration": "1 week",
+      "why": "Both are now in the CKA curriculum and used everywhere.",
+      "topics": [
+        "Installing and upgrading Helm charts",
+        "Values files and overrides",
+        "Writing a simple chart",
+        "Kustomize bases and overlays",
+        "When to use which"
+      ],
+      "project": "Package your app as a Helm chart and also as Kustomize overlays for dev and prod.",
+      "resources": [
+        {
+          "name": "Helm docs",
+          "url": "https://helm.sh/docs/",
+          "note": "Official"
+        },
+        {
+          "name": "Kustomize",
+          "url": "https://kustomize.io",
+          "note": "Official site"
+        }
+      ],
+      "learn": [
+        "https://helm.sh/docs/intro/using_helm/",
+        "https://helm.sh/docs/chart_template_guide/values_files/",
+        "https://helm.sh/docs/chart_template_guide/getting_started/",
+        "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+        "https://kustomize.io"
+      ]
+    },
+    {
+      "id": "week-7",
+      "label": "Week 7",
+      "tag": "W7",
+      "short": "Security",
+      "title": "RBAC and cluster security",
+      "phase": 1,
+      "duration": "1 week",
+      "why": "Every production cluster needs locked-down access.",
+      "topics": [
+        "Roles, ClusterRoles and bindings",
+        "Service accounts",
+        "Pod Security Standards",
+        "Network policies",
+        "Security contexts"
+      ],
+      "project": "Give a CI service account rights to deploy in one namespace only, and block all traffic between namespaces by default.",
+      "resources": [
+        {
+          "name": "Kubernetes security docs",
+          "url": "https://kubernetes.io/docs/concepts/security/",
+          "note": "Official"
+        },
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser labs"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+        "https://kubernetes.io/docs/concepts/security/service-accounts/",
+        "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+        "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+        "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+      ]
+    },
+    {
+      "id": "week-8",
+      "label": "Week 8",
+      "tag": "W8",
+      "short": "Admin",
+      "title": "Cluster administration",
+      "phase": 1,
+      "duration": "1 week",
+      "why": "CKA tests real admin tasks on real clusters.",
+      "topics": [
+        "Installing a cluster with kubeadm",
+        "Upgrading control plane and nodes",
+        "Backing up and restoring etcd",
+        "CRDs and operators",
+        "Certificates basics"
+      ],
+      "project": "Build a kubeadm cluster in VMs, upgrade it one minor version, then back up and restore etcd.",
+      "resources": [
+        {
+          "name": "kubeadm docs",
+          "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/",
+          "note": "Official"
+        },
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser labs"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/",
+        "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/",
+        "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+        "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/",
+        "https://kubernetes.io/docs/setup/best-practices/certificates/"
+      ]
+    },
+    {
+      "id": "week-9",
+      "label": "Week 9",
+      "tag": "W9",
+      "short": "Troubleshoot",
+      "title": "Observability and troubleshooting",
+      "phase": 2,
+      "duration": "1 week",
+      "why": "Troubleshooting is the heaviest part of the CKA exam.",
+      "topics": [
+        "Events, logs and describe",
+        "Probes: liveness, readiness, startup",
+        "metrics-server and kubectl top",
+        "kubectl debug and ephemeral containers",
+        "Broken nodes, kubelet and DNS issues"
+      ],
+      "project": "Ask a friend (or an AI) to break your cluster five ways; fix each one and write down how you found it.",
+      "resources": [
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Allowed during the CKA exam"
+        },
+        {
+          "name": "Killercoda",
+          "url": "https://killercoda.com",
+          "note": "Free browser labs"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+        "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+        "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/",
+        "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+        "https://kubernetes.io/docs/tasks/debug/debug-cluster/"
+      ]
+    },
+    {
+      "id": "week-10",
+      "label": "Week 10",
+      "tag": "W10",
+      "short": "Scaling",
+      "title": "Autoscaling and reliability",
+      "phase": 2,
+      "duration": "1 week",
+      "why": "Production clusters scale up and down without surprises.",
+      "topics": [
+        "Horizontal Pod Autoscaler",
+        "Vertical Pod Autoscaler basics",
+        "Cluster autoscaling and Karpenter",
+        "PodDisruptionBudgets",
+        "Graceful shutdown"
+      ],
+      "project": "Load-test your app, watch HPA scale it, and make sure a node drain never drops below two replicas.",
+      "resources": [
+        {
+          "name": "Karpenter",
+          "url": "https://karpenter.sh",
+          "note": "Node autoscaling"
+        },
+        {
+          "name": "Kubernetes docs",
+          "url": "https://kubernetes.io/docs/home/",
+          "note": "Allowed during the CKA exam"
+        }
+      ],
+      "learn": [
+        "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+        "https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler",
+        "https://karpenter.sh",
+        "https://kubernetes.io/docs/tasks/run-application/configure-pdb/",
+        "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      ]
+    },
+    {
+      "id": "week-11",
+      "label": "Week 11",
+      "tag": "W11",
+      "short": "GitOps",
+      "title": "GitOps and managed Kubernetes",
+      "phase": 2,
+      "duration": "1 week",
+      "why": "Real teams deploy from Git and run managed clusters.",
+      "topics": [
+        "Argo CD applications and sync",
+        "Managed clusters: EKS, AKS, GKE",
+        "Cluster upgrades in the cloud",
+        "Workload identity for cloud access",
+        "Cost basics"
+      ],
+      "project": "Deploy your app to a managed cluster from Git with Argo CD, using workload identity instead of stored keys.",
+      "resources": [
+        {
+          "name": "Argo CD docs",
+          "url": "https://argo-cd.readthedocs.io",
+          "note": "Official"
+        }
+      ],
+      "learn": [
+        "https://argo-cd.readthedocs.io",
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html",
+        "https://www.opencost.io"
+      ]
+    },
+    {
+      "id": "week-12",
+      "label": "Week 12",
+      "tag": "W12",
+      "short": "Exam prep",
+      "title": "CKA exam preparation",
+      "phase": 2,
+      "duration": "1 week",
+      "why": "The exam is hands-on and timed. Speed comes from practice.",
+      "topics": [
+        "Read the current curriculum",
+        "Imperative shortcuts and aliases",
+        "Fast docs navigation",
+        "Timed mock exams",
+        "Flag and return strategy"
+      ],
+      "project": "Take a full mock exam under time pressure, review every miss, and repeat until you pass with margin.",
+      "resources": [
+        {
+          "name": "CNCF exam curriculum",
+          "url": "https://github.com/cncf/curriculum",
+          "note": "Official domains"
+        },
+        {
+          "name": "killer.sh",
+          "url": "https://killer.sh",
+          "note": "Exam simulator (sessions included with exam purchase)"
+        }
+      ],
+      "learn": [
+        "https://github.com/cncf/curriculum",
+        "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+        "https://kubernetes.io/docs/home/",
+        "https://killer.sh",
+        "https://killercoda.com"
+      ]
+    },
+    {
+      "id": "week-13",
+      "label": "Week 13",
+      "tag": "W13",
+      "short": "Exam",
+      "title": "Exam week and capstone",
+      "phase": 2,
+      "duration": "1 week",
+      "why": "Book the exam, then show your work publicly.",
+      "topics": [
+        "Check the exam's current Kubernetes version",
+        "System check and ID ready",
+        "Take the exam",
+        "Publish your capstone repo",
+        "Post your 90-day journey"
+      ],
+      "project": "Publish a repo with Helm charts, Gateway API routing, RBAC, autoscaling and GitOps, plus a write-up of your 90 days.",
+      "resources": [
+        {
+          "name": "CKA certification",
+          "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+          "note": "Official page"
+        }
+      ],
+      "cert": "CKA (Certified Kubernetes Administrator)",
+      "learn": [
+        "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+        "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+        "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+        "https://github.com",
+        "https://dev.to"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to run the sprint",
+      "intro": "About 8 to 10 hours a week. Post your weekly progress to stay accountable.",
+      "tiles": [
+        {
+          "h": "One station a week",
+          "p": "Each week has five topics and one lab. Finish the lab before moving on."
+        },
+        {
+          "h": "Type, do not copy",
+          "p": "Muscle memory with kubectl is what gets you through a timed exam."
+        },
+        {
+          "h": "Use the docs",
+          "p": "kubernetes.io docs are allowed in the exam. Practise finding pages quickly."
+        },
+        {
+          "h": "Check the exam version",
+          "p": "The CKA runs on a specific Kubernetes version that changes over time. Confirm it on the official page before you book."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

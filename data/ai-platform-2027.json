@@ -1,0 +1,456 @@
+{
+  "id": "ai-platform-2027",
+  "title": "The 2027 AI Platform Engineer roadmap",
+  "intro": "The next step after DevOps: run GPUs, serve models, route inference, and give every team a safe, cost-aware path to ship AI. Assumes you know Kubernetes.",
+  "phases": [
+    "AI foundations",
+    "Serve and scale",
+    "Operate and govern"
+  ],
+  "stations": [
+    {
+      "id": "ai-basics",
+      "label": "Weeks 1–2",
+      "tag": "W1–2",
+      "short": "AI for infra",
+      "title": "AI fundamentals for infrastructure engineers",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "You will run systems whose behaviour depends on memory, batching and tokens. Knowing why lets you size, scale and debug them.",
+      "topics": [
+        "Training vs fine-tuning vs inference",
+        "Tokens, context length and the KV cache",
+        "GPU memory math: weights, activations, cache",
+        "Quantisation formats and trade-offs",
+        "Batching and throughput vs latency",
+        "Model files: safetensors, GGUF, registries",
+        "Hosted APIs vs self-hosted models",
+        "Prerequisite check: DevOps roadmap through Kubernetes"
+      ],
+      "project": "Estimate GPU memory and throughput for three model sizes, then run one locally and compare your estimate with reality.",
+      "resources": [
+        {
+          "name": "Hugging Face LLM Course",
+          "url": "https://huggingface.co/learn/llm-course",
+          "note": "Free"
+        },
+        {
+          "name": "vLLM docs",
+          "url": "https://docs.vllm.ai",
+          "note": "Serving concepts explained"
+        }
+      ],
+      "learn": [
+        "https://huggingface.co/learn/llm-course",
+        "https://docs.vllm.ai",
+        "https://docs.vllm.ai",
+        "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+        "https://docs.vllm.ai",
+        "https://huggingface.co/docs/safetensors",
+        "https://ollama.com",
+        "roadmap.html?r=devops-2027"
+      ]
+    },
+    {
+      "id": "mlops",
+      "label": "Weeks 3–5",
+      "tag": "W3–5",
+      "short": "MLOps",
+      "title": "The model lifecycle",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "Models change constantly. MLOps brings version control, testing and promotion to models and data the way CI/CD did for code.",
+      "topics": [
+        "Experiment tracking",
+        "Model registry and promotion stages",
+        "Data versioning",
+        "Reproducible training pipelines",
+        "Model validation gates",
+        "Batch vs online inference",
+        "Feature and embedding pipelines",
+        "Rollbacks for models and prompts"
+      ],
+      "project": "Build a pipeline that trains or fine-tunes a small model, logs it to MLflow, and only promotes it to production when it beats the current model on an eval.",
+      "resources": [
+        {
+          "name": "MLflow",
+          "url": "https://mlflow.org",
+          "note": "Tracking and registry"
+        },
+        {
+          "name": "DVC",
+          "url": "https://dvc.org",
+          "note": "Data versioning"
+        },
+        {
+          "name": "Kubeflow",
+          "url": "https://www.kubeflow.org",
+          "note": "ML on Kubernetes"
+        }
+      ],
+      "cert": "Optional: AWS Certified Machine Learning Engineer – Associate",
+      "learn": [
+        "https://mlflow.org/docs/latest/",
+        "https://mlflow.org/docs/latest/",
+        "https://dvc.org/doc",
+        "https://www.kubeflow.org/docs/",
+        "https://mlflow.org/docs/latest/",
+        "https://kserve.github.io/website/",
+        "https://docs.ray.io",
+        "https://mlflow.org/docs/latest/"
+      ]
+    },
+    {
+      "id": "gpus",
+      "label": "Weeks 6–8",
+      "tag": "W6–8",
+      "short": "GPUs on K8s",
+      "title": "GPUs and accelerators on Kubernetes",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "GPUs are the most expensive thing in the cluster. Scheduling them well is the core skill of an AI platform team.",
+      "topics": [
+        "NVIDIA GPU Operator and drivers",
+        "Device plugins vs Dynamic Resource Allocation (stable since Kubernetes 1.34)",
+        "Sharing GPUs: MIG and time-slicing",
+        "GPU node pools and taints",
+        "Queueing batch jobs with Kueue",
+        "Autoscaling GPU nodes",
+        "Spot capacity for training and batch",
+        "Topology and multi-GPU placement"
+      ],
+      "project": "Run a GPU node pool on a managed cluster, schedule two workloads with DRA, queue batch jobs with Kueue, and scale GPU nodes to zero when idle.",
+      "resources": [
+        {
+          "name": "Dynamic Resource Allocation",
+          "url": "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/",
+          "note": "Kubernetes docs"
+        },
+        {
+          "name": "NVIDIA GPU Operator",
+          "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/",
+          "note": "Official docs"
+        },
+        {
+          "name": "Kueue",
+          "url": "https://kueue.sigs.k8s.io",
+          "note": "Job queueing for Kubernetes"
+        }
+      ],
+      "learn": [
+        "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/",
+        "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/",
+        "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/",
+        "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+        "https://kueue.sigs.k8s.io",
+        "https://karpenter.sh",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/"
+      ]
+    },
+    {
+      "id": "serving",
+      "label": "Weeks 9–11",
+      "tag": "W9–11",
+      "short": "Serving",
+      "title": "Model serving at scale",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "Inference is where the money goes. The stack is settling around vLLM as the engine, KServe as the control plane and llm-d for distributed serving.",
+      "topics": [
+        "vLLM: continuous batching, paged attention",
+        "OpenAI-compatible endpoints",
+        "KServe InferenceService",
+        "llm-d for distributed inference (CNCF project since March 2026)",
+        "Prefix caching and KV-cache-aware routing",
+        "Disaggregated prefill and decode",
+        "Autoscaling on queue depth, not CPU",
+        "Cold starts and model loading"
+      ],
+      "project": "Serve an open model with KServe and vLLM, load-test it, then tune batching and autoscaling to hit a target time-to-first-token at the lowest GPU count.",
+      "resources": [
+        {
+          "name": "KServe",
+          "url": "https://kserve.github.io/website/",
+          "note": "Model serving control plane"
+        },
+        {
+          "name": "llm-d",
+          "url": "https://llm-d.ai",
+          "note": "Distributed inference on Kubernetes"
+        },
+        {
+          "name": "vLLM docs",
+          "url": "https://docs.vllm.ai",
+          "note": "Inference engine"
+        }
+      ],
+      "learn": [
+        "https://docs.vllm.ai",
+        "https://docs.vllm.ai",
+        "https://kserve.github.io/website/",
+        "https://llm-d.ai",
+        "https://llm-d.ai",
+        "https://llm-d.ai",
+        "https://kserve.github.io/website/",
+        "https://docs.vllm.ai"
+      ]
+    },
+    {
+      "id": "gateways",
+      "label": "Weeks 12–13",
+      "tag": "W12–13",
+      "short": "AI gateways",
+      "title": "Inference gateways and routing",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Teams use many models, hosted and self-hosted. A gateway gives one front door with routing, quotas, fallbacks and security.",
+      "topics": [
+        "Gateway API Inference Extension",
+        "Agent Router (formerly Envoy AI Gateway)",
+        "Routing by model, cost or latency",
+        "Per-team token quotas and rate limits",
+        "Fallback to hosted APIs",
+        "Central API keys and secrets",
+        "Request and response logging policies",
+        "Multi-tenant isolation"
+      ],
+      "project": "Put an inference gateway in front of one self-hosted and one hosted model, with per-team quotas and automatic fallback when the self-hosted model is overloaded.",
+      "resources": [
+        {
+          "name": "Gateway API Inference Extension",
+          "url": "https://gateway-api-inference-extension.sigs.k8s.io",
+          "note": "Kubernetes SIG project"
+        },
+        {
+          "name": "Agent Router (formerly Envoy AI Gateway)",
+          "url": "https://github.com/theagentrouter/agent-router",
+          "note": "Open-source AI gateway"
+        }
+      ],
+      "learn": [
+        "https://gateway-api-inference-extension.sigs.k8s.io",
+        "https://github.com/theagentrouter/agent-router",
+        "https://gateway-api-inference-extension.sigs.k8s.io",
+        "https://github.com/theagentrouter/agent-router",
+        "https://github.com/theagentrouter/agent-router",
+        "https://developer.hashicorp.com/vault/docs",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Weeks 14–15",
+      "tag": "W14–15",
+      "short": "Data & RAG",
+      "title": "Data and RAG infrastructure",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Most enterprise AI is RAG, which means the platform also runs embedding pipelines and vector databases.",
+      "topics": [
+        "Vector databases: pgvector, Qdrant, Milvus",
+        "Embedding pipelines and re-indexing",
+        "Batch processing with Ray",
+        "Data freshness and change capture",
+        "Access control on retrieved documents",
+        "Backups and disaster recovery for indexes",
+        "Cost of storage vs re-embedding",
+        "Self-service templates for app teams"
+      ],
+      "project": "Offer RAG as a platform service: a template that provisions a vector store, an embedding pipeline on Ray, and per-team access control.",
+      "resources": [
+        {
+          "name": "Ray docs",
+          "url": "https://docs.ray.io",
+          "note": "Distributed Python"
+        },
+        {
+          "name": "pgvector",
+          "url": "https://github.com/pgvector/pgvector",
+          "note": "Postgres vectors"
+        },
+        {
+          "name": "Qdrant",
+          "url": "https://qdrant.tech",
+          "note": "Open-source vector database"
+        }
+      ],
+      "learn": [
+        "https://github.com/pgvector/pgvector",
+        "https://docs.ray.io",
+        "https://docs.ray.io",
+        "https://debezium.io",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://qdrant.tech/documentation/",
+        "https://qdrant.tech/documentation/",
+        "https://backstage.io/docs/features/software-templates/"
+      ]
+    },
+    {
+      "id": "observe",
+      "label": "Weeks 16–18",
+      "tag": "W16–18",
+      "short": "Observe & cost",
+      "title": "Observability, evals and cost for AI",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "AI systems fail quietly: answers get worse, costs creep up. Platform teams provide the dashboards and gates that catch it.",
+      "topics": [
+        "Time to first token, tokens per second, queue time",
+        "GPU utilisation with DCGM exporter",
+        "OpenTelemetry GenAI conventions",
+        "Eval pipelines as deployment gates",
+        "Cost per request and per team",
+        "Showback and chargeback for GPUs",
+        "Capacity planning",
+        "SLOs for AI services"
+      ],
+      "project": "Build one dashboard showing latency, GPU utilisation, eval score and cost per team, with an SLO alert and a weekly cost report.",
+      "resources": [
+        {
+          "name": "DCGM exporter",
+          "url": "https://github.com/NVIDIA/dcgm-exporter",
+          "note": "GPU metrics for Prometheus"
+        },
+        {
+          "name": "OpenTelemetry GenAI conventions",
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+          "note": "Standard telemetry"
+        },
+        {
+          "name": "OpenCost",
+          "url": "https://www.opencost.io",
+          "note": "Kubernetes cost monitoring"
+        }
+      ],
+      "learn": [
+        "https://docs.vllm.ai",
+        "https://github.com/NVIDIA/dcgm-exporter",
+        "https://github.com/open-telemetry/semantic-conventions-genai",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://www.opencost.io",
+        "https://www.finops.org/introduction/what-is-finops/",
+        "https://sre.google/books/",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "Weeks 19–21",
+      "tag": "W19–21",
+      "short": "Agent platform",
+      "title": "Agent platform and governance",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "Platform teams are increasingly expected to own the agent runtime: approved models, tools and guardrails that every product team can use safely.",
+      "topics": [
+        "Approved model catalogue",
+        "MCP server registry and review",
+        "Agent identity and scoped credentials",
+        "Sandboxed execution environments",
+        "Guardrails and policy enforcement",
+        "Audit logging for agent actions",
+        "Kubernetes AI Conformance program",
+        "Self-service golden paths for AI apps"
+      ],
+      "project": "Create a golden-path template that gives a team an approved model, two vetted MCP tools, scoped credentials, guardrails and audit logging in one click.",
+      "resources": [
+        {
+          "name": "Kubernetes AI Conformance",
+          "url": "https://github.com/cncf/k8s-ai-conformance",
+          "note": "CNCF program"
+        },
+        {
+          "name": "OWASP Top 10 for Agentic Applications",
+          "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+          "note": "Agent risks"
+        },
+        {
+          "name": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io",
+          "note": "Spec"
+        }
+      ],
+      "learn": [
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://modelcontextprotocol.io",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://github.com/cncf/k8s-ai-conformance",
+        "https://backstage.io/docs/features/software-templates/"
+      ]
+    },
+    {
+      "id": "capstone",
+      "label": "Weeks 22–26",
+      "tag": "W22–26",
+      "short": "Capstone",
+      "title": "Capstone: an internal AI platform",
+      "phase": 2,
+      "duration": "5 weeks",
+      "why": "Show you can run AI as a product for other engineers: reliable, observable, secure and cost-aware.",
+      "topics": [
+        "Terraform-provisioned GPU cluster",
+        "Serving stack with gateway and autoscaling",
+        "RAG and agent templates",
+        "Evals as deployment gates",
+        "Dashboards, SLOs and cost reports",
+        "Security controls and audit logs",
+        "Documentation for platform users",
+        "Recorded walkthrough"
+      ],
+      "project": "Ship a small internal AI platform end to end and document it like a product, with a demo of a new team going from zero to a deployed AI app.",
+      "resources": [
+        {
+          "name": "Backstage",
+          "url": "https://backstage.io",
+          "note": "Developer portal for your templates"
+        },
+        {
+          "name": "CNCF Landscape",
+          "url": "https://landscape.cncf.io",
+          "note": "Ecosystem map"
+        }
+      ],
+      "cert": "Optional: CNCF CNPA / CNPE (platform engineering) or Microsoft AI-300 (MLOps Engineer Associate)",
+      "learn": [
+        "https://developer.hashicorp.com/terraform/tutorials",
+        "https://kserve.github.io/website/",
+        "https://backstage.io/docs/features/software-templates/",
+        "https://www.promptfoo.dev",
+        "https://sre.google/sre-book/service-level-objectives/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://backstage.io/docs/features/techdocs/",
+        "https://www.loom.com"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to use this roadmap",
+      "intro": "Steady weekly hours beat weekend marathons. Tick topics as you go and finish every project.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with a project. Put it on GitHub with a README, a diagram and what you would improve next."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post short write-ups of what broke and how you fixed it. Proof of work is what gets entry-level candidates hired now."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let assistants explain errors and draft code, then read every line. Interviews test what you understand."
+        },
+        {
+          "h": "Check certification pages before booking",
+          "p": "Exam versions change often. Confirm the current exam code and objectives on the official page before you study."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

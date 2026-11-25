@@ -1,0 +1,275 @@
+{
+  "id": "breaking-into-tech-2027",
+  "title": "Breaking into Tech 2027",
+  "intro": "A 12-week starter for career changers and students: learn the basics, build proof of work, and land your first role in a tough entry-level market.",
+  "phases": [
+    "Explore",
+    "Build",
+    "Get hired"
+  ],
+  "stations": [
+    {
+      "id": "explore",
+      "label": "Weeks 1–2",
+      "tag": "W1–2",
+      "short": "Pick a path",
+      "title": "Explore roles and pick a direction",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "Entry-level hiring is tough right now, so focus matters. Pick a direction and build proof in it, rather than collecting random courses.",
+      "topics": [
+        "What cloud, DevOps, security, data and AI engineers actually do",
+        "Help desk and support as an entry point",
+        "How hiring works now: projects over certificates",
+        "Set a weekly schedule you can keep",
+        "Join one community",
+        "Pick your target roadmap on this site"
+      ],
+      "project": "Write a one-page plan: target role, why, weekly hours, and the three projects you will build in the next three months.",
+      "resources": [
+        {
+          "name": "roadmap.sh",
+          "url": "https://roadmap.sh",
+          "note": "Explore role maps"
+        },
+        {
+          "name": "Google IT Support Certificate",
+          "url": "https://grow.google/certificates/it-support/",
+          "note": "Structured beginner course"
+        }
+      ],
+      "learn": [
+        "https://roadmap.sh",
+        "https://grow.google/certificates/it-support/",
+        "https://www.techinterviewhandbook.org",
+        "https://jamesclear.com/atomic-habits-summary",
+        "https://dev.to",
+        "./"
+      ]
+    },
+    {
+      "id": "basics",
+      "label": "Weeks 3–4",
+      "tag": "W3–4",
+      "short": "Tech basics",
+      "title": "Computers, the internet and the terminal",
+      "phase": 0,
+      "duration": "2 weeks",
+      "why": "Everything in tech builds on how computers and networks work. The terminal is the tool you will use every day.",
+      "topics": [
+        "How computers, operating systems and files work",
+        "How the internet works: IP, DNS, HTTP",
+        "Linux terminal basics",
+        "Files, permissions and processes",
+        "Troubleshooting step by step"
+      ],
+      "project": "Complete the first ten levels of OverTheWire Bandit and write a short post explaining how a web page reaches your browser.",
+      "resources": [
+        {
+          "name": "CS50x",
+          "url": "https://cs50.harvard.edu/x/",
+          "note": "Harvard's free intro course"
+        },
+        {
+          "name": "Linux Journey",
+          "url": "https://linuxjourney.com",
+          "note": "Free"
+        },
+        {
+          "name": "OverTheWire: Bandit",
+          "url": "https://overthewire.org/wargames/bandit/",
+          "note": "Terminal game"
+        }
+      ],
+      "cert": "Optional: CompTIA Tech+ (the replacement for ITF+)",
+      "learn": [
+        "https://cs50.harvard.edu/x/",
+        "https://hpbn.co/building-blocks-of-tcp/",
+        "https://linuxjourney.com",
+        "https://linuxcommand.org/tlcl.php",
+        "https://overthewire.org/wargames/bandit/"
+      ]
+    },
+    {
+      "id": "code",
+      "label": "Weeks 5–6",
+      "tag": "W5–6",
+      "short": "Code & Git",
+      "title": "Python and Git",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Every tech role now involves some code and automation. Python is the friendliest first language, and GitHub is your public portfolio.",
+      "topics": [
+        "Variables, conditions, loops and functions",
+        "Lists and dictionaries",
+        "Reading files and calling APIs",
+        "Git: commit, branch, push",
+        "GitHub profile and READMEs"
+      ],
+      "project": "Write a Python script that pulls data from a free public API and saves a daily summary, and publish it on GitHub with a README.",
+      "resources": [
+        {
+          "name": "CS50's Introduction to Python",
+          "url": "https://cs50.harvard.edu/python/",
+          "note": "Free"
+        },
+        {
+          "name": "freeCodeCamp",
+          "url": "https://www.freecodecamp.org",
+          "note": "Free courses"
+        },
+        {
+          "name": "GitHub Skills",
+          "url": "https://skills.github.com",
+          "note": "Learn Git and GitHub"
+        }
+      ],
+      "learn": [
+        "https://cs50.harvard.edu/python/",
+        "https://docs.python.org/3/tutorial/datastructures.html",
+        "https://realpython.com/api-integration-in-python/",
+        "https://learngitbranching.js.org",
+        "https://skills.github.com"
+      ]
+    },
+    {
+      "id": "web-cloud",
+      "label": "Weeks 7–8",
+      "tag": "W7–8",
+      "short": "Web & cloud",
+      "title": "Web and cloud basics",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Putting something live on the internet teaches more than weeks of theory, and it gives you a link to share.",
+      "topics": [
+        "HTML and CSS basics",
+        "How websites are hosted",
+        "Domains and DNS records",
+        "Cloud basics and the free tier",
+        "Billing alarms before you build anything"
+      ],
+      "project": "Build and publish a personal site on GitHub Pages, then start the Cloud Resume Challenge.",
+      "resources": [
+        {
+          "name": "MDN Web Docs",
+          "url": "https://developer.mozilla.org",
+          "note": "The web reference"
+        },
+        {
+          "name": "GitHub Pages",
+          "url": "https://pages.github.com",
+          "note": "Free hosting"
+        },
+        {
+          "name": "Cloud Resume Challenge",
+          "url": "https://cloudresumechallenge.dev",
+          "note": "Portfolio project"
+        }
+      ],
+      "learn": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+        "https://pages.github.com",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name",
+        "https://learntocloud.guide",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Weeks 9–10",
+      "tag": "W9–10",
+      "short": "Build proof",
+      "title": "Build proof of work",
+      "phase": 2,
+      "duration": "2 weeks",
+      "why": "Employers want to see that you can build and explain real things, including working alongside AI tools.",
+      "topics": [
+        "Pick two projects aligned to your target role",
+        "Use AI assistants to learn, then explain every line yourself",
+        "Write clear READMEs with diagrams",
+        "Record a two-minute demo",
+        "Post what you learned each week"
+      ],
+      "project": "Finish two projects with READMEs, diagrams and demo videos, and share them publicly.",
+      "resources": [
+        {
+          "name": "roadmap.sh projects",
+          "url": "https://roadmap.sh/projects",
+          "note": "Project ideas by role"
+        }
+      ],
+      "learn": [
+        "https://roadmap.sh/projects",
+        "https://docs.github.com/en/copilot",
+        "https://www.makeareadme.com",
+        "https://www.loom.com",
+        "https://dev.to"
+      ]
+    },
+    {
+      "id": "hired",
+      "label": "Weeks 11–12",
+      "tag": "W11–12",
+      "short": "Get hired",
+      "title": "Resume, network and apply",
+      "phase": 2,
+      "duration": "2 weeks",
+      "why": "Most first jobs come through people and proof, not cold applications alone.",
+      "topics": [
+        "One-page resume with project bullets",
+        "LinkedIn headline and featured projects",
+        "Reach out to five people a week",
+        "Apply to help desk, support and junior roles",
+        "Practise interview stories",
+        "Pick your next roadmap and keep going"
+      ],
+      "project": "Send 20 tailored applications and 10 networking messages, and track every one in a spreadsheet.",
+      "resources": [
+        {
+          "name": "Cloud Engineer 2027 roadmap",
+          "url": "roadmap.html?r=cloud-engineer-2027",
+          "note": "Next step on this site"
+        },
+        {
+          "name": "DevOps Engineer 2027 roadmap",
+          "url": "roadmap.html?r=devops-2027",
+          "note": "Next step on this site"
+        }
+      ],
+      "cert": "Pick one that matches your path: AWS Cloud Practitioner (CLF-C02), CompTIA Security+, or CompTIA Tech+",
+      "learn": [
+        "https://www.techinterviewhandbook.org/resume/",
+        "https://www.linkedin.com/help/linkedin",
+        "https://www.techinterviewhandbook.org",
+        "https://www.techinterviewhandbook.org",
+        "https://www.techinterviewhandbook.org/behavioral-interview/",
+        "./"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to use this roadmap",
+      "intro": "Steady weekly hours beat weekend marathons. Tick topics as you go and finish every project.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with a project. Put it on GitHub with a README, a diagram and what you would improve next."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post short write-ups of what broke and how you fixed it. Proof of work is what gets entry-level candidates hired now."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let assistants explain errors and draft code, then read every line. Interviews test what you understand."
+        },
+        {
+          "h": "Check certification pages before booking",
+          "p": "Exam versions change often. Confirm the current exam code and objectives on the official page before you study."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

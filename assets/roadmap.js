@@ -12,7 +12,7 @@ const save=()=>{done._total=P.reduce((a,p)=>a+p.topics.length,0);setDone(id,done
 function pts(W){
  const n=P.length;
  if(W<640){fig.style.height=(40+(n-1)*66+50)+'px';return P.map((_,i)=>({x:40,y:36+i*66,lab:'r'}))}
- const per=n<=6?n:Math.ceil(n/2),two=n>6;fig.style.height=two?'360px':'190px';
+ const per=n<=6?n:Math.ceil(n/2),two=n>6;fig.style.height=two?'360px':'160px';
  const m=70,r=W-m-(two?36:70),xs=[...Array(per)].map((_,i)=>per<2?W/2:m+i*(r-m)/(per-1));
  return P.map((_,i)=>i<per?{x:xs[i],y:96,lab:'t'}:{x:xs[per-1-(i-per)],y:270,lab:'b'});
 }
@@ -23,7 +23,7 @@ function draw(){
   else h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`}
  S.forEach((s,i)=>{const p=P[i],f=frac(p),sel=i===cur,Rd=sel?19:15,C=2*Math.PI*(Rd-4),c=col(p.phase);
   const lx=s.lab==='r'?s.x+32:s.x,anc=s.lab==='r'?'start':'middle',ly=s.lab==='t'?s.y-50:s.lab==='b'?s.y+38:s.y-4;
-  const sub=W<640?p.label:String(p.label).slice(0,3);
+  const sub=W<640?p.label:(p.tag||String(p.label).slice(0,3));
   h+=`<g class="st" tabindex="0" role="button" aria-label="${esc(p.label)}: ${esc(p.title)}, ${Math.round(f*100)}% done" data-i="${i}">
   <circle cx="${s.x}" cy="${s.y}" r="${Rd+8}" fill="transparent"/>
   <circle class="halo" cx="${s.x}" cy="${s.y}" r="${Rd}" fill="var(--bg)" stroke="${sel?c:'var(--ink)'}" stroke-width="${sel?6:4}"/>
@@ -41,8 +41,8 @@ function show(){
  const p=P[cur],last=P.length-1;panel.style.setProperty('--c',col(p.phase));
  panel.innerHTML=`<div class="meta"><span class="chip c">${esc(p.label)}</span><span class="chip">${esc(R.phases[p.phase])}</span>${p.duration?`<span class="chip">${esc(p.duration)}</span>`:''}${p.cert?`<span class="chip">Cert: ${esc(p.cert)}</span>`:''}</div>
  <h2>${esc(p.title)}</h2><p class="why">${esc(p.why)}</p>
- <div class="cols"><div><h3>Topics to master</h3><ul class="todo">${p.topics.map((t,i)=>`<li><label><input type="checkbox" data-k="${esc(key(p,i))}" ${done[key(p,i)]?'checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>
- <div>${p.project?`<div class="box"><h3>Build this</h3><p>${esc(p.project)}</p></div>`:''}${(p.resources||[]).length?`<div class="box"><h3>Best free resources</h3><ul class="res">${p.resources.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.note?`<small>${esc(r.note)}</small>`:''}</li>`).join('')}</ul></div>`:''}</div></div>
+ <div class="cols"><div><h3>Topics to master</h3><ul class="todo">${p.topics.map((t,i)=>`<li><label><input type="checkbox" data-k="${esc(key(p,i))}" ${done[key(p,i)]?'checked':''}><span>${esc(t)}</span></label>${(p.learn||[])[i]?`<a class="learn" href="${esc(p.learn[i])}"${/^https?:/.test(p.learn[i])?' target="_blank" rel="noopener"':''} aria-label="Learn: ${esc(t)}">Learn</a>`:''}</li>`).join('')}</ul></div>
+ <div>${p.project?`<div class="box"><h3>Build this</h3><p>${esc(p.project)}</p></div>`:''}${(p.resources||[]).length?`<div class="box"><h3>Best free resources</h3><ul class="res">${p.resources.map(r=>`<li><a href="${esc(r.url)}"${/^https?:/.test(r.url)?' target="_blank" rel="noopener"':''}>${esc(r.name)}</a>${r.note?`<small>${esc(r.note)}</small>`:''}</li>`).join('')}</ul></div>`:''}</div></div>
  <div class="nav"><button type="button" data-go="-1" ${cur?'':'disabled'}>Previous${cur?': '+esc(P[cur-1].short):''}</button><button type="button" class="solid" data-go="1" ${cur<last?'':'disabled'}>${cur<last?'Next station: '+esc(P[cur+1].short):'Final station'}</button></div>`;
 }
 function go(i,scroll){cur=Math.max(0,Math.min(P.length-1,i));try{history.replaceState(null,'','#'+P[cur].id)}catch(e){}draw();show();if(scroll)panel.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -79,7 +79,7 @@ Promise.all([loadJSON('data/roadmaps.json').catch(()=>null),loadJSON('data/'+enc
  R=r;P=r.stations;
  if(site){document.querySelectorAll('.sn').forEach(e=>e.textContent=site.siteName)}
  document.title=r.title+(site?' | '+site.siteName:'');
- $('title').textContent=r.title;$('intro').textContent=r.intro||'';
+ $('title').textContent=r.title;$('intro').textContent=r.intro||'';if(r.checked)$('checked').textContent='Facts and certifications checked '+r.checked+'. Exams and laws change; confirm on official pages before booking.';
  $('legend').innerHTML=r.phases.map((n,i)=>`<span style="--c:${col(i)}">${esc(n)}</span>`).join('');
  $('sections').innerHTML=(r.sections||[]).map((s,j)=>`<section class="band${j%2?' alt':''}"><div class="wrap"><h2>${esc(s.title)}</h2>${s.intro?`<p class="lede">${esc(s.intro)}</p>`:''}<div class="grid3">${s.tiles.map((t,i)=>`<div class="tile" style="--c:${col(i)}"><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></div>`).join('')}</div></div></section>`).join('');
  save();stats();show();draw();fromHash();

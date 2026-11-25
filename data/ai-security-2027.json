@@ -1,0 +1,457 @@
+{
+  "id": "ai-security-2027",
+  "title": "The 2027 AI & Cloud Security roadmap",
+  "intro": "Six months to cloud and AI security engineer: identity, posture, detection, Kubernetes, then the newest skills in demand, from prompt injection to securing agents.",
+  "phases": [
+    "Security foundations",
+    "Cloud security",
+    "AI security"
+  ],
+  "stations": [
+    {
+      "id": "foundations",
+      "label": "Weeks 1–3",
+      "tag": "W1–3",
+      "short": "Foundations",
+      "title": "Security foundations",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "Cloud and AI security sit on top of classic security. Threat modelling, identity and logging thinking carry over to everything else.",
+      "topics": [
+        "Confidentiality, integrity, availability",
+        "Threat modelling with STRIDE",
+        "Authentication vs authorisation, MFA, SSO",
+        "Encryption basics: symmetric, asymmetric, hashing, TLS",
+        "OWASP Top 10 web risks",
+        "Logging, alerting and incident basics",
+        "Vulnerability management and CVSS",
+        "Linux and networking for security work"
+      ],
+      "project": "Threat-model a simple web app with STRIDE, then run a free beginner path on TryHackMe and write up three findings.",
+      "resources": [
+        {
+          "name": "TryHackMe",
+          "url": "https://tryhackme.com",
+          "note": "Browser labs, free tier"
+        },
+        {
+          "name": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "note": "Web app risks"
+        },
+        {
+          "name": "Professor Messer",
+          "url": "https://www.professormesser.com",
+          "note": "Free Security+ videos"
+        }
+      ],
+      "cert": "CompTIA Security+ (V8, SY0-801, launched November 2026). ISC2 CC is still offered, but its free exam program closed to new sign-ups in May 2026",
+      "learn": [
+        "https://www.professormesser.com",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+        "https://www.professormesser.com",
+        "https://hpbn.co/transport-layer-security-tls/",
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "https://www.first.org/cvss/",
+        "https://linuxjourney.com"
+      ]
+    },
+    {
+      "id": "iam",
+      "label": "Weeks 4–5",
+      "tag": "W4–5",
+      "short": "Cloud IAM",
+      "title": "Cloud identity and access",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Identity is the new perimeter. Most cloud breaches start with leaked keys or over-permissive roles, not exotic exploits.",
+      "topics": [
+        "IAM users, roles, groups and policies",
+        "Least privilege and permission analysis",
+        "Workload identity and OIDC (no long-lived keys)",
+        "Organisation guardrails (SCPs, Azure Policy)",
+        "SSO and federation with an identity provider",
+        "Secrets management and rotation",
+        "Detecting leaked credentials",
+        "Cross-account access patterns"
+      ],
+      "project": "Play through flaws.cloud, then build a Terraform module that creates a least-privilege role assumed via OIDC from GitHub Actions, with no stored keys.",
+      "resources": [
+        {
+          "name": "flaws.cloud",
+          "url": "http://flaws.cloud",
+          "note": "Free AWS security challenge"
+        },
+        {
+          "name": "AWS IAM best practices",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "note": "Official docs"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.github.com/en/actions/concepts/security/openid-connect",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+        "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning",
+        "http://flaws.cloud"
+      ]
+    },
+    {
+      "id": "network-data",
+      "label": "Weeks 6–7",
+      "tag": "W6–7",
+      "short": "Network & data",
+      "title": "Network and data protection",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Once identity is right, you limit blast radius with network design and protect data with encryption and backups that attackers cannot delete.",
+      "topics": [
+        "Private subnets, security groups and network ACLs",
+        "Private endpoints for cloud services",
+        "Web application firewalls and DDoS protection",
+        "Key management (KMS), envelope encryption, rotation",
+        "Data classification and storage policies",
+        "Blocking public buckets and storage accounts",
+        "Immutable backups and ransomware recovery",
+        "CIS benchmarks for your cloud"
+      ],
+      "project": "Play flaws2.cloud (attacker and defender paths), then harden a sample environment against the CIS benchmark and document what you changed.",
+      "resources": [
+        {
+          "name": "flaws2.cloud",
+          "url": "http://flaws2.cloud",
+          "note": "Attacker and defender paths"
+        },
+        {
+          "name": "CIS Benchmarks",
+          "url": "https://www.cisecurity.org/cis-benchmarks",
+          "note": "Free hardening guides"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://www.cisecurity.org/controls",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+        "https://www.cisecurity.org/cis-benchmarks"
+      ]
+    },
+    {
+      "id": "posture",
+      "label": "Weeks 8–9",
+      "tag": "W8–9",
+      "short": "Posture & IaC",
+      "title": "Posture management and IaC security",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "Misconfiguration is the most common cloud risk. Catch it in code before deploy, and continuously in the running environment.",
+      "topics": [
+        "Cloud security posture management (CSPM)",
+        "Scanning accounts with Prowler",
+        "Scanning Terraform with Checkov",
+        "Policy as code in CI pipelines",
+        "Prioritising findings by real exposure",
+        "Attack paths and toxic combinations",
+        "Exceptions and risk acceptance",
+        "Reporting to engineering teams"
+      ],
+      "project": "Deploy CloudGoat in a sandbox account, find the attack path, then add Checkov and Prowler to a pipeline that blocks the misconfiguration from being deployed again.",
+      "resources": [
+        {
+          "name": "Prowler",
+          "url": "https://prowler.com",
+          "note": "Open-source cloud security scanner"
+        },
+        {
+          "name": "Checkov",
+          "url": "https://www.checkov.io",
+          "note": "IaC scanner"
+        },
+        {
+          "name": "CloudGoat",
+          "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+          "note": "Vulnerable-by-design AWS labs"
+        }
+      ],
+      "learn": [
+        "http://flaws2.cloud",
+        "https://prowler.com",
+        "https://www.checkov.io",
+        "https://www.checkov.io",
+        "https://github.com/RhinoSecurityLabs/cloudgoat",
+        "https://github.com/RhinoSecurityLabs/cloudgoat",
+        "https://www.cisecurity.org/controls",
+        "https://prowler.com"
+      ]
+    },
+    {
+      "id": "detect",
+      "label": "Weeks 10–11",
+      "tag": "W10–11",
+      "short": "Detection",
+      "title": "Detection and incident response",
+      "phase": 1,
+      "duration": "2 weeks",
+      "why": "You will not prevent everything. Good teams detect fast, contain fast and learn from each incident.",
+      "topics": [
+        "Cloud audit logs (CloudTrail, Activity Log, Audit Logs)",
+        "Threat detection services (GuardDuty, Defender)",
+        "SIEM basics and log pipelines",
+        "Detection as code with Sigma rules",
+        "MITRE ATT&CK for cloud",
+        "Incident response playbooks",
+        "Evidence collection in the cloud",
+        "Blameless post-incident reviews"
+      ],
+      "project": "Simulate a leaked access key in a sandbox, detect it from audit logs with a Sigma rule you wrote, contain it, and write the incident report.",
+      "resources": [
+        {
+          "name": "Sigma rules",
+          "url": "https://github.com/SigmaHQ/sigma",
+          "note": "Detection-as-code format"
+        },
+        {
+          "name": "MITRE ATT&CK Cloud Matrix",
+          "url": "https://attack.mitre.org/matrices/enterprise/cloud/",
+          "note": "Cloud attacker techniques"
+        }
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://github.com/SigmaHQ/sigma",
+        "https://github.com/SigmaHQ/sigma",
+        "https://attack.mitre.org/matrices/enterprise/cloud/",
+        "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+        "https://docs.aws.amazon.com/security-ir/latest/userguide/",
+        "https://sre.google/sre-book/postmortem-culture/"
+      ]
+    },
+    {
+      "id": "k8s",
+      "label": "Weeks 12–14",
+      "tag": "W12–14",
+      "short": "K8s security",
+      "title": "Container and Kubernetes security",
+      "phase": 1,
+      "duration": "3 weeks",
+      "why": "AI workloads mostly run on containers and Kubernetes, so securing the platform is half of securing AI.",
+      "topics": [
+        "Image scanning and minimal base images",
+        "Signing images and verifying signatures",
+        "Pod Security Standards",
+        "RBAC and service account hygiene",
+        "Network policies and default deny",
+        "Runtime detection with Falco",
+        "Secrets and external secret stores",
+        "Cluster hardening and upgrades"
+      ],
+      "project": "Work through Kubernetes Goat, then build a cluster where unsigned images and privileged pods are blocked and Falco alerts on a shell inside a container.",
+      "resources": [
+        {
+          "name": "Kubernetes security docs",
+          "url": "https://kubernetes.io/docs/concepts/security/",
+          "note": "Official"
+        },
+        {
+          "name": "Falco",
+          "url": "https://falco.org",
+          "note": "Runtime threat detection"
+        },
+        {
+          "name": "Kubernetes Goat",
+          "url": "https://madhuakula.com/kubernetes-goat/",
+          "note": "Vulnerable-by-design cluster"
+        }
+      ],
+      "cert": "CKS (Certified Kubernetes Security Specialist); requires CKA",
+      "learn": [
+        "https://trivy.dev",
+        "https://docs.sigstore.dev/cosign/signing/overview/",
+        "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+        "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+        "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+        "https://falco.org",
+        "https://kubernetes.io/docs/concepts/configuration/secret/",
+        "https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/"
+      ]
+    },
+    {
+      "id": "ai-threats",
+      "label": "Weeks 15–17",
+      "tag": "W15–17",
+      "short": "AI threats",
+      "title": "How AI systems fail and get attacked",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "AI security engineer is one of the fastest-growing security roles. Start by understanding how LLM apps work and the attacks unique to them.",
+      "topics": [
+        "How LLM apps, RAG and agents are built",
+        "OWASP Top 10 for LLM Applications (2026 edition)",
+        "Direct and indirect prompt injection",
+        "Sensitive data disclosure and system prompt leaks",
+        "Training data and RAG poisoning",
+        "Model theft and denial of wallet",
+        "MITRE ATLAS techniques",
+        "Threat-modelling an AI feature"
+      ],
+      "project": "Beat every level of Gandalf, then threat-model a RAG chatbot using OWASP LLM Top 10 and MITRE ATLAS and present the top five risks with mitigations.",
+      "resources": [
+        {
+          "name": "OWASP Top 10 for LLM Applications",
+          "url": "https://genai.owasp.org/llm-top-10/",
+          "note": "OWASP GenAI Security Project"
+        },
+        {
+          "name": "MITRE ATLAS",
+          "url": "https://atlas.mitre.org",
+          "note": "Adversarial AI threat matrix"
+        },
+        {
+          "name": "Gandalf",
+          "url": "https://gandalf.lakera.ai",
+          "note": "Prompt-injection game"
+        }
+      ],
+      "learn": [
+        "https://huggingface.co/learn/llm-course",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://atlas.mitre.org",
+        "https://atlas.mitre.org"
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Weeks 18–20",
+      "tag": "W18–20",
+      "short": "Agent security",
+      "title": "Securing AI agents and the AI supply chain",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "Agents can act, so mistakes become incidents. Securing their permissions, tools and dependencies is the newest and least-staffed area of the field.",
+      "topics": [
+        "OWASP Top 10 for Agentic Applications",
+        "Least-privilege tools and short-lived credentials",
+        "MCP server risks: tool poisoning, over-broad scopes",
+        "Sandboxing code execution",
+        "Human approval for high-impact actions",
+        "Audit logs for every agent action",
+        "Model and dataset provenance",
+        "NIST Cyber AI Profile (draft)"
+      ],
+      "project": "Take an agent with three tools, give each tool its own scoped credential, sandbox code execution, add approval for writes, and log every action to your SIEM.",
+      "resources": [
+        {
+          "name": "OWASP Top 10 for Agentic Applications",
+          "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+          "note": "Released December 2025"
+        },
+        {
+          "name": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io",
+          "note": "Spec and security guidance"
+        },
+        {
+          "name": "NIST Cyber AI Profile (draft)",
+          "url": "https://csrc.nist.gov/pubs/ir/8596/iprd",
+          "note": "NIST IR 8596"
+        }
+      ],
+      "learn": [
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://modelcontextprotocol.io",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://slsa.dev",
+        "https://csrc.nist.gov/pubs/ir/8596/iprd"
+      ]
+    },
+    {
+      "id": "redteam",
+      "label": "Weeks 21–26",
+      "tag": "W21–26",
+      "short": "Red team",
+      "title": "AI red teaming and capstone",
+      "phase": 2,
+      "duration": "6 weeks",
+      "why": "Prove you can find and fix AI risks end to end. A public red-team report is a strong portfolio piece for security roles.",
+      "topics": [
+        "Planning a red-team engagement and rules",
+        "Automated probing with garak",
+        "Orchestrated attacks with PyRIT",
+        "Red-teaming with promptfoo in CI",
+        "Measuring attack success rates",
+        "Writing findings developers can act on",
+        "Retesting after fixes",
+        "Presenting risk to non-security leaders"
+      ],
+      "project": "Red-team your own (or an intentionally vulnerable) AI app with garak and PyRIT, fix the top issues, retest, and publish the full report.",
+      "resources": [
+        {
+          "name": "garak",
+          "url": "https://github.com/NVIDIA/garak",
+          "note": "LLM vulnerability scanner"
+        },
+        {
+          "name": "PyRIT",
+          "url": "https://github.com/Azure/PyRIT",
+          "note": "Microsoft's AI red-team toolkit"
+        },
+        {
+          "name": "promptfoo",
+          "url": "https://www.promptfoo.dev",
+          "note": "Eval and red-team tool"
+        }
+      ],
+      "cert": "AWS Security – Specialty (SCS-C03), Microsoft SC-500 (replaced AZ-500 in 2026), or CompTIA SecAI+ (CY0-001)",
+      "learn": [
+        "https://atlas.mitre.org",
+        "https://github.com/NVIDIA/garak",
+        "https://github.com/Azure/PyRIT",
+        "https://www.promptfoo.dev",
+        "https://github.com/NVIDIA/garak",
+        "https://owasp.org/www-project-top-ten/",
+        "https://www.promptfoo.dev",
+        "https://atlas.mitre.org"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "How to use this roadmap",
+      "intro": "Steady weekly hours beat weekend marathons. Tick topics as you go and finish every project.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with a project. Put it on GitHub with a README, a diagram and what you would improve next."
+        },
+        {
+          "h": "Learn in public",
+          "p": "Post short write-ups of what broke and how you fixed it. Proof of work is what gets entry-level candidates hired now."
+        },
+        {
+          "h": "Use AI as a pair, not a pilot",
+          "p": "Let assistants explain errors and draft code, then read every line. Interviews test what you understand."
+        },
+        {
+          "h": "Check certification pages before booking",
+          "p": "Exam versions change often. Confirm the current exam code and objectives on the official page before you study."
+        }
+      ]
+    }
+  ],
+  "checked": "November 2026"
+}

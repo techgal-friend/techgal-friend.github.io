@@ -30,12 +30,13 @@ h3{font-size:17px;margin:0 0 8px}
 .st:focus-visible .halo{stroke:var(--ink);stroke-width:3}
 .panel{border-top:6px solid var(--c);background:var(--card);border-radius:18px;padding:clamp(20px,3vw,36px);margin-top:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.chip{font-size:14px;font-weight:600;padding:4px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 .chip.c{background:var(--c);color:#fff;border-color:transparent}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:18px}
 .why{font-size:17px;max-width:68ch;margin:0}
 ul{list-style:none;margin:0;padding:0}
-.todo li label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.todo li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.todo li label{flex:1;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 4px;cursor:pointer}
 .todo input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--mut);border-radius:6px;display:grid;place-content:center;cursor:pointer}
 .todo input:checked{background:var(--c);border-color:var(--c)}
 .todo input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
@@ -75,3 +76,7 @@ footer{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px;just
 .row input:focus-visible{outline:3px solid var(--q1);outline-offset:1px}
 .savebox .msg{margin:0;font-weight:600;color:var(--ink);min-height:1.5em}
 .igtip{background:var(--q2);color:#111318;padding:12px max(5vw,16px);font-size:15px}
+
+.learn{flex:none;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg)}
+.learn::after{content:" \2197";color:var(--c)}
+.learn:hover{border-color:var(--c)}
