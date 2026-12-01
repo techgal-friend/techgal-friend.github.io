@@ -1,0 +1,470 @@
+{
+  "id": "agentic-ai-devops-2027",
+  "title": "Agentic AI for Cloud & DevOps",
+  "intro": "A 26-week, hands-on path for DevOps, cloud and platform engineers: build agents by hand, connect them to tools with MCP, then run, secure and evaluate them in production. Works on AWS, Azure or Google Cloud, and on VMs, containers or serverless.",
+  "phases": [
+    "Build agents",
+    "Run them in the cloud",
+    "Production and portfolio"
+  ],
+  "checked": "December 2026",
+  "stations": [
+    {
+      "id": "setup",
+      "label": "Week 0",
+      "tag": "W0",
+      "short": "Setup",
+      "title": "Set up a safe lab",
+      "phase": 0,
+      "duration": "Before you start",
+      "why": "Get a safe sandbox ready before you write any agent code. A learning agent should never touch production credentials.",
+      "topics": [
+        "Python 3.11+ with uv; comfortable with async functions, classes and pytest",
+        "One model API key (Anthropic, OpenAI or Amazon Bedrock) with a monthly spend cap",
+        "Ollama installed for free local models",
+        "An AI coding agent in your terminal or IDE, used daily from week one",
+        "A sandbox cloud account with a budget alarm",
+        "A small sample app on the platform you use at work (VMs, containers, serverless or Kubernetes) with logs and metrics flowing",
+        "A GitHub repo called agentic-devops-lab with one folder per phase"
+      ],
+      "learn": [
+        "https://docs.astral.sh/uv/",
+        "https://docs.claude.com/en/docs/get-started",
+        "https://ollama.com",
+        "https://docs.github.com/en/copilot",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://opentelemetry.io/docs/demo/",
+        "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories"
+      ],
+      "project": "Get the sample app running in your sandbox with logs and metrics you can query from the command line. Tear labs down when you finish each session to keep costs low.",
+      "resources": [
+        {
+          "name": "Ollama",
+          "url": "https://ollama.com",
+          "note": "Free local models"
+        },
+        {
+          "name": "uv",
+          "url": "https://docs.astral.sh/uv/",
+          "note": "Fast Python tooling"
+        },
+        {
+          "name": "OpenTelemetry Demo",
+          "url": "https://opentelemetry.io/docs/demo/",
+          "note": "A realistic multi-service sample app"
+        }
+      ]
+    },
+    {
+      "id": "fundamentals",
+      "label": "Weeks 1–3",
+      "tag": "W1–3",
+      "short": "Fundamentals",
+      "title": "LLM and agent fundamentals",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "An agent is a loop: model call, tool call, observation, repeat. Build one with no framework so nothing later feels like magic.",
+      "topics": [
+        "Tokens, context windows, temperature and non-determinism",
+        "Prompting for ops: system prompts, structured JSON output, AGENTS.md instruction files",
+        "Tool (function) calling with JSON schemas",
+        "Agent patterns: ReAct, plan-and-execute, routing, human-in-the-loop",
+        "When a fixed workflow beats an autonomous agent",
+        "Lab: build the agent loop yourself with three read-only tools (get_logs, get_metrics, describe_resource)",
+        "Lab: break your sample app three ways and have the agent diagnose each",
+        "Lab: add retrieval over 5 to 10 of your runbooks and make the agent cite them",
+        "Lab: repeat with a local Ollama model and note where a small model fails"
+      ],
+      "learn": [
+        "https://huggingface.co/learn/llm-course",
+        "https://agents.md",
+        "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://huggingface.co/learn/agents-course",
+        "https://huggingface.co/learn/agents-course",
+        "https://www.anthropic.com/news/contextual-retrieval",
+        "https://ollama.com"
+      ],
+      "project": "Ship a from-scratch ops agent (about 150 lines, no framework) that diagnoses a broken service from logs and metrics and cites the runbook it used.",
+      "resources": [
+        {
+          "name": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "note": "Anthropic"
+        },
+        {
+          "name": "Hugging Face AI Agents Course",
+          "url": "https://huggingface.co/learn/agents-course",
+          "note": "Free, with certificate"
+        },
+        {
+          "name": "AI Agents for Beginners",
+          "url": "https://github.com/microsoft/ai-agents-for-beginners",
+          "note": "Microsoft, free"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "Weeks 4–6",
+      "tag": "W4–6",
+      "short": "MCP",
+      "title": "MCP and tool use",
+      "phase": 0,
+      "duration": "3 weeks",
+      "why": "MCP is the standard way to connect agents to tools. Be the person who can safely connect any internal system to any agent.",
+      "topics": [
+        "MCP architecture: host, client, server; tools, resources, prompts",
+        "Transports: stdio locally, Streamable HTTP remotely, OAuth for remote servers",
+        "Designing small, typed, well-described tools; separating read and write",
+        "Risks: prompt injection through tool output, over-broad credentials, untrusted servers",
+        "Lab: connect the AWS, Terraform and GitHub MCP servers to your coding agent with read-only credentials",
+        "Lab: build your own MCP server wrapping a tool your team uses, with one write tool that needs confirm=true",
+        "Lab: run it remotely as a container or serverless function",
+        "Lab: hide an instruction in a log line and see whether the agent obeys it; document the fix"
+      ],
+      "learn": [
+        "https://modelcontextprotocol.io",
+        "https://modelcontextprotocol.io",
+        "https://huggingface.co/learn/mcp-course",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://github.com/awslabs/mcp",
+        "https://huggingface.co/learn/mcp-course",
+        "https://modelcontextprotocol.io",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "project": "Ship your own MCP server for a real internal tool, running remotely, documented so a teammate can plug it in within five minutes.",
+      "resources": [
+        {
+          "name": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io",
+          "note": "Spec and SDKs"
+        },
+        {
+          "name": "Hugging Face MCP Course",
+          "url": "https://huggingface.co/learn/mcp-course",
+          "note": "Free"
+        },
+        {
+          "name": "AWS MCP servers",
+          "url": "https://github.com/awslabs/mcp",
+          "note": "awslabs/mcp"
+        },
+        {
+          "name": "Terraform MCP server",
+          "url": "https://github.com/hashicorp/terraform-mcp-server",
+          "note": "HashiCorp"
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "label": "Weeks 7–10",
+      "tag": "W7–10",
+      "short": "Frameworks & A2A",
+      "title": "Frameworks, multi-agent and A2A",
+      "phase": 0,
+      "duration": "4 weeks",
+      "why": "Choose a framework on purpose and learn how agents hand work to each other. Master one framework and skim two.",
+      "topics": [
+        "LangGraph: state graphs, checkpoints, human approval nodes",
+        "Your cloud's framework: Strands Agents (AWS), Microsoft Agent Framework, or Google ADK",
+        "Supervisor, handoff and pipeline multi-agent patterns",
+        "A2A protocol: agent cards, tasks, streaming (now hosted by the Agentic AI Foundation)",
+        "Durable state, retries and idempotency",
+        "Lab: rebuild your Phase 1 agent in your framework with human approval before any write",
+        "Lab: build a pull-request review pipeline (plan, security and cost agents plus a supervisor) that runs in CI",
+        "Lab: expose one agent over A2A and call it from a second agent"
+      ],
+      "learn": [
+        "https://academy.langchain.com",
+        "https://strandsagents.com",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://a2a-protocol.org",
+        "https://academy.langchain.com",
+        "https://adk.dev/",
+        "https://www.checkov.io",
+        "https://github.com/a2aproject/A2A"
+      ],
+      "project": "Ship a multi-agent change-review bot that comments on every pull request to a sample infra repo, and explain which steps are agents and which are plain workflow.",
+      "resources": [
+        {
+          "name": "LangChain Academy",
+          "url": "https://academy.langchain.com",
+          "note": "Free LangGraph courses"
+        },
+        {
+          "name": "Strands Agents",
+          "url": "https://strandsagents.com",
+          "note": "AWS open-source SDK"
+        },
+        {
+          "name": "Google ADK",
+          "url": "https://adk.dev/",
+          "note": "Agent Development Kit"
+        },
+        {
+          "name": "A2A protocol",
+          "url": "https://a2a-protocol.org",
+          "note": "Spec and samples"
+        }
+      ]
+    },
+    {
+      "id": "platforms",
+      "label": "Weeks 11–15",
+      "tag": "W11–15",
+      "short": "Cloud platforms",
+      "title": "Cloud agent platforms",
+      "phase": 1,
+      "duration": "5 weeks",
+      "why": "Run agents like production services: identity, memory, gateways, IaC and CI/CD. Go deep on your cloud's managed runtime, then learn one self-hosted option.",
+      "topics": [
+        "AWS Bedrock AgentCore: Runtime, Memory, Gateway, Identity, Observability",
+        "Microsoft Foundry Agent Service (formerly Azure AI Foundry) and Microsoft Agent Framework",
+        "Google Gemini Enterprise Agent Platform (formerly Vertex AI) and its Agent Runtime",
+        "Self-hosting agents as containers or serverless, or kagent if you run Kubernetes",
+        "agentgateway or a cloud gateway for LLM, MCP and A2A traffic",
+        "Lab: deploy your agent to your cloud's managed runtime with Terraform or CDK",
+        "Lab: put your MCP server behind a gateway with OAuth",
+        "Lab: give the agent its own least-privilege role and prove it cannot change resources",
+        "Lab: compare cost, cold start and effort for managed vs self-hosted"
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+        "https://learn.microsoft.com/azure/foundry/",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform",
+        "https://kagent.dev",
+        "https://agentgateway.dev",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+        "https://agentgateway.dev",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/"
+      ],
+      "project": "Your agent deploys from Git, has its own least-privilege identity, remembers past incidents per service, and rolls back like any other service.",
+      "resources": [
+        {
+          "name": "Bedrock AgentCore developer guide",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+          "note": "AWS"
+        },
+        {
+          "name": "Microsoft Foundry docs",
+          "url": "https://learn.microsoft.com/azure/foundry/",
+          "note": "Azure"
+        },
+        {
+          "name": "Gemini Enterprise Agent Platform docs",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform",
+          "note": "Google Cloud"
+        },
+        {
+          "name": "kagent",
+          "url": "https://kagent.dev",
+          "note": "CNCF Sandbox, for Kubernetes shops"
+        }
+      ]
+    },
+    {
+      "id": "ai-sre",
+      "label": "Weeks 16–19",
+      "tag": "W16–19",
+      "short": "AI SRE",
+      "title": "AI SRE and incident response",
+      "phase": 1,
+      "duration": "4 weeks",
+      "why": "AWS and Microsoft both made their SRE agents generally available in 2026. These agents are only as good as the telemetry, runbooks and permissions you give them, which is where DevOps engineers add the most value.",
+      "topics": [
+        "AWS DevOps Agent: agent spaces, topology, skills, MCP and A2A endpoints",
+        "Azure SRE Agent: runbooks, subagents, scheduled tasks",
+        "Open source: HolmesGPT (CNCF Sandbox, any stack)",
+        "Autonomy levels: summarise, investigate, recommend, act with approval, act alone",
+        "Measuring value: time to root cause, accuracy, toil saved",
+        "Lab: inject five faults with AWS FIS, Azure Chaos Studio or similar, and score an agent's root-cause accuracy",
+        "Lab: write two runbooks as agent skills and measure the improvement",
+        "Lab: compare AWS DevOps Agent or Azure SRE Agent with HolmesGPT on the same faults",
+        "Lab: auto-start an investigation from an alert and have the agent draft the postmortem"
+      ],
+      "learn": [
+        "https://docs.aws.amazon.com/devopsagent/latest/userguide/",
+        "https://sre.azure.com",
+        "https://github.com/HolmesGPT/holmesgpt",
+        "https://sre.google/books/",
+        "https://dora.dev/guides/dora-metrics/",
+        "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html",
+        "https://github.com/HolmesGPT/holmesgpt",
+        "https://docs.aws.amazon.com/devopsagent/latest/userguide/",
+        "https://sre.google/sre-book/postmortem-culture/"
+      ],
+      "project": "Publish a scorecard comparing at least two AI SRE tools on the same five incidents: accuracy, time to root cause and cost.",
+      "resources": [
+        {
+          "name": "AWS DevOps Agent user guide",
+          "url": "https://docs.aws.amazon.com/devopsagent/latest/userguide/",
+          "note": "2-month free trial for new customers"
+        },
+        {
+          "name": "Azure SRE Agent",
+          "url": "https://sre.azure.com",
+          "note": "30-day trial for new customers"
+        },
+        {
+          "name": "HolmesGPT",
+          "url": "https://github.com/HolmesGPT/holmesgpt",
+          "note": "Open source"
+        },
+        {
+          "name": "Google SRE books",
+          "url": "https://sre.google/books/",
+          "note": "Free"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "label": "Weeks 20–22",
+      "tag": "W20–22",
+      "short": "Production",
+      "title": "Production hardening",
+      "phase": 2,
+      "duration": "3 weeks",
+      "why": "Own the AgentOps layer: security, guardrails, evals, tracing and cost. This is what separates a demo from something a company will trust.",
+      "topics": [
+        "OWASP Top 10 for Agentic Applications and for LLM Applications",
+        "Least privilege per tool, read-only by default, approval gates and dry runs",
+        "Prompt-injection defences and sandboxed execution",
+        "Evals: golden sets, tool-call correctness, cost and latency, run in CI",
+        "OpenTelemetry GenAI tracing, cost budgets, step limits and model routing",
+        "Lab: trace every model and tool call into Langfuse or Phoenix plus your APM",
+        "Lab: build a 30-case eval set and fail CI below 80% accuracy",
+        "Lab: add a policy guardrail (permission boundary, Azure Policy or OPA) that blocks production changes",
+        "Lab: run a prompt-injection red-team suite and fix what breaks"
+      ],
+      "learn": [
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://github.com/open-telemetry/semantic-conventions-genai",
+        "https://langfuse.com",
+        "https://www.promptfoo.dev",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+        "https://www.promptfoo.dev"
+      ],
+      "project": "A bad prompt change fails CI, every run is traced, risky actions need approval, and you know what one investigation costs.",
+      "resources": [
+        {
+          "name": "OWASP GenAI Security Project",
+          "url": "https://genai.owasp.org",
+          "note": "Agentic and LLM Top 10s"
+        },
+        {
+          "name": "Langfuse",
+          "url": "https://langfuse.com",
+          "note": "Open-source tracing and evals"
+        },
+        {
+          "name": "Arize Phoenix",
+          "url": "https://arize.com/phoenix/",
+          "note": "Open-source observability"
+        },
+        {
+          "name": "promptfoo",
+          "url": "https://www.promptfoo.dev",
+          "note": "Evals and red-teaming"
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "label": "Weeks 23–26",
+      "tag": "W23–26",
+      "short": "Capstone",
+      "title": "Capstone and portfolio",
+      "phase": 2,
+      "duration": "4 weeks",
+      "why": "Finish one project properly: IaC, CI, evals, traces, a README with an architecture diagram, and a demo video.",
+      "topics": [
+        "Idea: on-call copilot (alert, investigation through MCP, root cause in Slack, approved fix PR)",
+        "Idea: platform self-service agent (request, Terraform from approved modules, plan, cost check, PR)",
+        "Idea: CI failure fixer that reads failed pipeline logs and proposes a patch",
+        "Ship it in a public repo with IaC and CI",
+        "Add an architecture diagram and a threat model",
+        "Publish eval results and cost per run in the README",
+        "Record a 3 to 5 minute demo and write a post about what you learned",
+        "Give a talk at a meetup or internal lunch-and-learn"
+      ],
+      "learn": [
+        "https://modelcontextprotocol.io",
+        "https://github.com/hashicorp/terraform-mcp-server",
+        "https://github.com/github/github-mcp-server",
+        "https://www.makeareadme.com",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+        "https://hamel.dev/blog/posts/evals/",
+        "https://www.loom.com",
+        "https://aaif.io"
+      ],
+      "project": "Ship one end-to-end agentic DevOps project with IaC, CI, evals, tracing, a threat model and a demo video, and put it first on your GitHub profile.",
+      "resources": [
+        {
+          "name": "Agentic AI Foundation",
+          "url": "https://aaif.io",
+          "note": "Home of MCP, A2A, AGENTS.md and agentgateway"
+        },
+        {
+          "name": "AI Platform Engineer 2027 roadmap",
+          "url": "roadmap.html?r=ai-platform-2027",
+          "note": "Next step on this site"
+        }
+      ],
+      "cert": "Optional: AWS Certified Generative AI Developer – Professional (AIP-C01), Microsoft AI-103 (Azure AI App and Agent Developer Associate), or Google Cloud Generative AI Leader. Projects matter more."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Why learn this now",
+      "intro": "Agents have moved from demos into operations tooling.",
+      "tiles": [
+        {
+          "h": "SRE agents are generally available",
+          "p": "AWS DevOps Agent and Azure SRE Agent both reached general availability in March 2026, and both offer free trials for new customers."
+        },
+        {
+          "h": "The standards have a neutral home",
+          "p": "MCP, A2A, AGENTS.md and agentgateway are hosted by the Linux Foundation's Agentic AI Foundation, so skills transfer across vendors."
+        },
+        {
+          "h": "Your skills are the missing layer",
+          "p": "Agents need good telemetry, runbooks, least-privilege access and CI gates. That is DevOps work."
+        },
+        {
+          "h": "Budget and safety",
+          "p": "Expect roughly $30 to $100 a month in API and cloud spend if you tear labs down. Never give a learning agent production credentials."
+        }
+      ]
+    },
+    {
+      "title": "How to use this roadmap",
+      "intro": "About 8 to 10 hours a week. Topics marked Lab are hands-on.",
+      "tiles": [
+        {
+          "h": "Build every station",
+          "p": "Each station ends with something you ship. Keep it all in one lab repo."
+        },
+        {
+          "h": "Pick one cloud",
+          "p": "Go deep on the cloud you use at work and skim the others. The patterns transfer."
+        },
+        {
+          "h": "Products change fast",
+          "p": "Agent products get renamed often. Check the official docs before you start each station."
+        },
+        {
+          "h": "Check exams before booking",
+          "p": "Certification codes change. Confirm the current exam on the official page."
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,14 @@
       "status": "live"
     },
     {
+      "id": "agentic-ai-devops-2027",
+      "title": "Agentic AI for Cloud & DevOps",
+      "blurb": "Build agents by hand, connect them with MCP and A2A, then run AI SRE agents safely in production on any cloud.",
+      "length": "26 weeks",
+      "color": 4,
+      "status": "live"
+    },
+    {
       "id": "ai-security-2027",
       "title": "AI & Cloud Security 2027",
       "blurb": "Cloud security foundations, then the new frontier: prompt injection, agent security and AI red teaming.",
